@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 下载与双端教程
+    url: https://github.com/yaohanbo1-hue/YunQiao/blob/main/GUIDE.md
+    about: 先查看安装步骤、联机流程和常见问题
+  - name: 安全问题请私下反馈
+    url: https://github.com/yaohanbo1-hue/YunQiao/blob/main/SECURITY.md
+    about: 请勿在公开 Issue 中披露敏感信息

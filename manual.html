@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>云桥协助 · 使用说明 · v0.4.1</title>
+<style>
+:root{--ink:#112f42;--green:#106f63;--body:#314d50;--sub:#526b6f;--line:#dbe6e3;--tint:#eaf7f2;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{background:#f3f7fa;color:var(--body);font:16px/1.78 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl{margin:0}
+h1,h2,h3,strong,dt,b{color:var(--ink)}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#074c42;text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #f49c45;outline-offset:4px}
+.wrap{max-width:1136px;margin:auto;padding-inline:32px}
+header{background:#112f42;color:#d0e8e4}
+header .wrap{padding-block:31px 36px;display:flex;align-items:center;justify-content:space-between;gap:34px}
+.brand{display:flex;align-items:center;gap:11px;color:white;font-weight:700;font-size:18px}
+.brand span{font-size:13px;color:#a6dacf;font-weight:500;letter-spacing:.02em}
+.brand svg{height:37px;width:37px}
+h1{color:white;font-size:clamp(25px,3.2vw,36px);letter-spacing:.015em;line-height:1.44;margin:20px 0 10px}
+header p{max-width:670px}
+header p a{color:#9ff0d5}header p a:hover{color:white}
+.illustration{width:min(27%,255px);height:auto;flex:none}
+.layout{display:grid;grid-template-columns:185px minmax(0,1fr);gap:30px;margin-top:30px;align-items:start}
+nav{position:sticky;top:25px}
+nav p{color:var(--sub);font-size:13px;margin:3px 0 10px 12px}
+nav a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:9px 11px;border-radius:9px;color:var(--ink);font-weight:600}
+nav a span{font-size:13px;color:var(--green);font-weight:500}
+nav a:hover{background:#dcefe9}
+nav .back{margin-top:15px;border-top:1px solid var(--line);border-radius:0;color:var(--sub);font-weight:400;font-size:14px}
+section{margin-bottom:21px;background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:27px 32px 31px}
+section:target{border-color:#93c7bd}
+h2{font-size:24px;line-height:1.5;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+h2 span{display:inline-block;background:var(--tint);border-radius:8px;padding:4px 8px;color:var(--green);font-size:15px;letter-spacing:.04em}
+h3{font-size:18px;line-height:1.5;margin:21px 0 6px}
+p+p{margin-top:9px}
+.muted{font-size:14px;color:var(--sub)}
+.steps{list-style:none;padding:0;margin:19px 0;counter-reset:item}
+.steps li{position:relative;margin:0;counter-increment:item;padding:1px 0 18px 44px}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:counter(item);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:#087f72;color:white;font-weight:700;text-align:center;line-height:30px}
+.steps li:not(:last-child):after{content:"";position:absolute;left:14px;top:36px;bottom:5px;border-left:1px solid #c4ddd7}
+.steps li strong:first-child{display:block;margin-bottom:2px;font-size:17px}
+aside{background:var(--tint);border-left:4px solid #087f72;border-radius:3px 10px 10px 3px;margin:19px 0 0;padding:15px 18px}
+aside strong{color:#0a5c51}
+aside.warn{color:#704529;background:#fff5e8;border-color:#d98d40}
+aside.warn strong{color:#843d13}
+kbd,code{padding:2px 5px;font-family:Consolas,"Microsoft YaHei UI",monospace;font-size:.94em;background:#f2f5f5;color:#234446;border-radius:5px;border:1px solid #d2dedd}
+kbd{box-shadow:0 1px 0 #c8d7d3;white-space:nowrap}
+.links{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px 18px;font-size:15px}
+.links a:after{content:" ↗";font-size:.88em}
+dl{margin-top:13px}
+dl>div{padding:13px 0;border-top:1px solid var(--line)}
+dl>div:last-child{padding-bottom:0}
+dt{font-weight:700}
+dd{margin:3px 0 0}
+footer{font-size:14px;color:var(--sub);padding-bottom:35px}
+footer .up{float:right}
+@media(max-width:850px){
+.wrap{padding-inline:20px}.layout{display:block;margin-top:15px}nav{position:static;display:flex;flex-wrap:wrap;gap:4px 9px;margin-bottom:15px}nav p,nav .back,nav a span{display:none}nav a{font-size:15px;padding:6px 8px;color:var(--green)}
+header .wrap{padding-block:27px}.illustration{width:22%}section{padding:23px}
+}
+@media(max-width:580px){
+body{font-size:15px}.wrap{padding-inline:13px}.illustration{display:none}header .wrap{padding-inline:20px}
+section{padding:18px 16px 22px;border-radius:13px}h2{font-size:21px}.steps li{padding-left:37px}.steps li:before{width:27px;height:27px;line-height:27px}.steps li:not(:last-child):after{left:13px}
+.steps li strong:first-child,h3{font-size:16px}aside{padding:12px 14px}footer .up{float:none;display:block}
+}
+@media print{
+@page{margin:15mm}
+body{font-size:10.5pt;background:white;color:black}.layout{display:block;margin:0}.wrap{padding:0}nav,.illustration,.brand svg,footer .up{display:none}
+header{background:white}header .wrap{padding:0 0 10px}header,header p a,h1,.brand,.brand span{color:black}
+h1{font-size:20pt;margin:9px 0}h2{font-size:15pt}h3,.steps li strong:first-child{font-size:12pt}
+h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padding:12px 0;border:0;border-top:1px solid #c1cecb;border-radius:0}.steps li:before{background:white;color:black;border:1px solid #747474}.links{font-size:10pt}
+}
+</style>
+</head>
+<body id="top">
+<header>
+<div class="wrap">
+<div>
+<div class="brand"><svg viewBox="0 0 128 128" aria-hidden="true"><rect x="2" y="2" width="124" height="124" rx="29" fill="#178977"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"><path d="M25 65C30 44 51 35 85 39M74 24L91 40 74 55" stroke="#fff"/><path d="M103 63C98 84 77 93 43 89M54 104L37 88 54 73" stroke="#8ffad4"/></g></svg>云桥协助 <span>v0.4.1　免费测试版</span></div>
+<h1>两地的朋友，也能一起玩单人世界</h1>
+<p>双方准备好 Java 版和云桥，在<a href="#mc">“MC 连接”</a>里私发一次性邀请。想请亲友看电脑，请单独发起<a href="#assist">远程协助</a>。这两项异地功能都无需另装组网工具或注册云桥账号。</p>
+</div>
+<svg class="illustration" viewBox="0 0 268 156" fill="none" aria-hidden="true">
+<g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect x="8" y="20" width="188" height="114" rx="11" fill="#1b4a4e" stroke="#75c7b7"/>
+<path d="M8 45H196M101 134V147M72 147H130" stroke="#75c7b7"/>
+<circle cx="22" cy="33" r="3" fill="#96f0cd"/><circle cx="33" cy="33" r="3" fill="#75c7b7"/><circle cx="44" cy="33" r="3" fill="#589f95"/>
+<rect x="26" y="62" width="39" height="50" rx="6" fill="#25675e"/>
+<path d="M81 68H149M81 80H124M81 92H138" stroke="#75c7b7"/>
+<path d="M133 95L146 128L150 116L164 111Z" fill="#f7ffc9" stroke="#f7ffc9"/>
+<rect x="179" y="47" width="76" height="104" rx="13" fill="#103438" stroke="#abefd8"/>
+<path d="M209 56H225M207 142H227" stroke="#75c7b7"/>
+<circle cx="217" cy="98" r="21" fill="#158576"/>
+<path d="M207 98L214 105L228 91" stroke="#fff" stroke-width="4"/>
+</g></svg>
+</div>
+</header>
+<div class="wrap layout">
+<nav aria-label="使用说明目录">
+<p>选择使用场景</p>
+<a href="#mc"><span>01</span>MC 连接</a>
+<a href="#assist"><span>02</span>远程协助</a>
+<a href="#network"><span>03</span>其他连接方式</a>
+<a href="#mobile"><span>04</span>手机触控</a>
+<a href="#personal"><span>05</span>我的电脑</a>
+<a href="#games"><span>06</span>游戏串流</a>
+<a href="#help"><span>07</span>使用帮助</a>
+<a class="back" href="#top">↑　返回顶部</a>
+</nav>
+<main>
+<section id="mc">
+<h2><span>01</span>MC 连接</h2>
+<p>两台 Windows x64 电脑都打开云桥 v0.4.1，进入<strong>“更多连接” → “MC 连接”</strong>。房主的电脑运行单人世界，一次可邀请一位朋友。双方自备支持多人游戏的 Minecraft Java 版账号，使用相同的游戏版本和兼容的整合包。暂不支持基岩版。</p>
+<aside><strong>异地用 <code>MC3-</code>，同一局域网也可用 <code>MC2-</code>。</strong> 房主默认选“异地联机”，朋友粘贴邀请后自动匹配。若在同一可信局域网，房主可改选局域网地址，直接连接，不经过公共中继。<strong>联机不需要“允许控制”</strong>，也不会共享屏幕和键鼠。</aside>
+<h3>发邀请前，先了解哪些信息会共享</h3>
+<p>异地联机会使用 iroh 公共中继，并自动尝试两台电脑直连。传输内容经过端到端加密。好友可能看到你的网络地址，中继能看到 IP 地址、连接时间和数据量等信息。<b>公共中继免费、限速，仅适合开发测试和业余使用。</b> 连接成功率、速度与持续可用性均无保证。请勿用它传输敏感信息。</p>
+<p>邀请码验证通过后，双方会在最终确认前交换游戏和加载器版本、模组 ID、版本、文件指纹及扫描状态。比对不发送本机目录、模组文件或存档文件。请只邀请信任的朋友。游戏中的操作仍会改变世界，首次试用建议新建测试世界，重要存档请先备份。</p>
+<h3 id="instances">整合包很多，怎么选对游戏实例？</h3>
+<p>房主和好友都可以点击“游戏实例”这一行打开<b>实例库</b>，按名称、游戏版本、加载器或路径搜索。相同的游戏版本也可能对应多套整合包。请对照启动器中的实例目录，选本次实际使用的那一个。</p>
+<p>没找到时，可在实例库搜索框里粘贴完整的本机文件夹路径后按回车，点“添加文件夹”，或将本机的实例文件夹直接拖入“MC 连接”页面。最近选过的实例记录只保存在这台电脑上，可在实例库中移除。录屏或截图时，请遮住个人目录和最近记录。</p>
+<p>使用 Modrinth App 时，云桥会在本机只读查询实例的目录名、游戏版本、加载器及其版本。仅用于识别实例和联机前的核对，不读取账号或聊天数据。若启动器数据不可用，界面会提示“版本未知”，请对照启动器手动确认。便携版启动器可直接拖入包含 <code>.minecraft</code> 的文件夹。</p>
+<h3>从打开世界到朋友加入</h3>
+<ol class="steps">
+<li><strong>房主打开世界</strong>进入单人世界，按 <kbd>Esc</kbd>，选择“对局域网开放”，确认开启。若看到“世界选项”，例如 Java 版 26.3，请进入其中的“多人游戏”，将联机范围设为本地局域网（LAN）。记下游戏提示的本次端口，保持世界运行。</li>
+<li><strong>房主创建邀请</strong>打开“更多连接” → “MC 连接” → “创建邀请”。点“游戏实例”，从<a href="#instances">实例库</a>选择刚打开的世界所用的实例。在“联机方式”里保留默认的“异地联机”，点“检测端口”。核对端口，必要时手动输入，再点“生成 MC 邀请”。</li>
+<li><strong>加入方检查邀请</strong>房主点“复制 MC 邀请”，把完整的 <code>MC3-</code> 邀请（局域网为 <code>MC2-</code>）私发给这位朋友。邀请有效期为 <b>5 分钟</b>，仅可用一次。朋友打开“MC 连接” → “加入世界”，从自己的实例库选择准备启动的游戏实例，点“粘贴邀请”填入整段邀请码，再点“检查并加入”。</li>
+<li><strong>双方在 3 分钟内核对并确认</strong>通过熟悉的语音渠道确认彼此身份，核对两边显示的 6 位数字，再对照模组差异。若游戏版本、加载器或必需模组不一致，先取消，分别从可信来源调整后再邀请。可在“模组对比”中搜索模组 ID 或版本，点击“查找下一处”定位。核对无误后，双方分别勾选页面下方的确认框。有差异且无法判断时，点“取消”。房主点“允许加入”，朋友点“继续连接”，需要双方都同意。</li>
+<li><strong>加入方回到游戏</strong>保持两端云桥运行。右上角的“已直连”或“经公共中继”说明两台电脑的连接方式，是否进入世界请以游戏内的玩家列表为准。看到“可以打开游戏了”，启动所选实例并打开 Java 版“多人游戏”，在局域网世界中找“云桥 · 好友的世界”并加入。若没有出现，在<b>加入方自己</b>的云桥窗口点“复制本机地址”，整段粘贴到游戏的“直接连接”中。不要粘贴邀请码。</li>
+<li><strong>结束时收好世界</strong>在云桥点“结束联机”可关闭本次云桥连接。房主保存并退出世界，可同时结束游戏原有的局域网开放。再次联机时，用游戏当次显示的端口重新生成邀请。</li>
+</ol>
+<aside class="warn"><strong>注意局域网可见范围。</strong> 云桥每次邀请一位朋友。游戏本身的“对局域网开放”仍可能让同一网络中的其他玩家发现世界。请使用可信网络，按需设置玩家权限，不在公共 Wi-Fi 开放重要世界。</aside>
+<h3>进不去时，按卡住的位置排查</h3>
+<dl>
+<div><dt>检测不到端口</dt><dd>确认房主已真正开启局域网，世界仍在运行。按游戏本次提示输入 1024 至 65535 的端口，避免使用云桥的 47258 端口。重开世界时端口可能会变。</dd></div>
+<div><dt>无法启动内置连接组件</dt><dd>确认双方都在 Windows x64 上使用完整的 v0.4.1。参见<a href="#component">内置网络组件说明</a>，无需另装软件。</dd></div>
+<div><dt>发出邀请后没有反应</dt><dd>检查两端都是 v0.4.1，邀请完整、未使用、未超时。异地联机需要两端联网，公共中继拥堵或网络限制都可能导致失败。换用另一个可信网络，或稍后重新邀请。同一局域网的朋友可以改用 MC2-，访客 Wi-Fi 可能隔离设备。</dd></div>
+<div><dt>模组有差异，或进服时报错</dt><dd>核对游戏实例、加载器及必需模组的版本。仅客户端使用的模组可能不同。云桥不会自动安装模组。它按独立 JAR 比较，不核对配置、内嵌依赖、数据包和服务器规则。没有列出差异也不能保证完全兼容。保留原整合包，用副本排查，先试同版本的原版测试世界。</dd></div>
+<div><dt>云桥连上了，列表里却没有世界</dt><dd>确认双方都已同意，先重新进入“多人游戏”，再试加入方的本机地址。此地址只在本次连接、这台电脑上有效，不能用它绕过异地网络故障。游戏报错时，记录错误文字，不要公开完整日志、邀请码或地址。以朋友真正进入世界为准。</dd></div>
+</dl>
+<p class="muted">云桥协助由 MC-林一格发布。反馈邮箱 hamburgerJimmy@outlook.com。云桥协助是独立工具，非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，与二者无关联。</p>
+<div class="links"><a href="https://docs.iroh.computer/iroh-services/relays/public" target="_blank" rel="noopener noreferrer">iroh 公共中继与隐私说明</a><a href="https://www.minecraft.net/en-us/article/how-play-minecraft-server" target="_blank" rel="noopener noreferrer">官方局域网联机教程</a><a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3" target="_blank" rel="noopener noreferrer">Java 版 26.3 世界选项更新</a><a href="https://www.minecraft.net/en-us/usage-guidelines" target="_blank" rel="noopener noreferrer">Minecraft 品牌使用指南</a></div>
+</section>
+<section id="assist">
+<h2><span>02</span>远程协助</h2>
+<p>只在你主动约好、信任对方时使用。双方在 Windows x64 电脑上打开<strong>云桥 → 远程协助</strong>，默认选择“异地协助”。无需安装或登录 Tailscale，无需修改路由器设置。云桥不会为此更改系统服务。</p>
+<aside class="warn"><strong>请勿听从陌生人的指令共享屏幕。</strong> 请先关闭私密窗口和通知。共享期间不要办理转账、支付或其他金融业务，不要输入密码、展示验证码或批准管理员请求。<a href="#mc">一起玩游戏</a>只用 MC 邀请。游戏与协助使用各自独立的协议，MC 邀请不能授予桌面权限。</aside>
+<h3>先通话，再由受助方决定权限</h3>
+<ol class="steps">
+<li><strong>受助方生成邀请</strong>在“接受协助”里保留“异地协助”，点“生成邀请”，再点“复制邀请码”。将 <code>YQ2-</code> 开头的完整邀请私发给约好的协助方。邀请 <b>5 分钟内有效，限用一次</b>。如果两人在同一可信局域网，也可以选择局域网地址，生成 <code>YQ1-</code> 邀请。</li>
+<li><strong>协助方请求连接</strong>在另一台电脑的“协助他人”里粘贴完整邀请，点“请求连接”。双方通过熟悉的电话或语音渠道确认身份，逐位核对各自屏幕上的 <b>6 位数字</b>。没有约好、数字不同或无法确认身份时，受助方直接点“拒绝”。</li>
+<li><strong>受助方在 60 秒内决定</strong>默认拒绝，超时不会开始共享。确认身份和数字一致后，受助方勾选已核对的选项，再按需要选择“仅观看”或“允许控制”。随时可以拒绝。只想请对方指点时，选“仅观看”。</li>
+</ol>
+<h3>对方能看到和操作什么？</h3>
+<p>“仅观看”会共享主屏幕的普通桌面。“允许控制”还会让对方使用受限的鼠标和键盘，可能打开或修改屏幕上的文件。云桥远程协助不传声音，不提供文件传输功能。</p>
+<p>协助方获准控制后，先点一下远程画面。默认画质为“均衡”，看小字时可选“清晰”，网络较慢时可选“流畅”。按 <kbd>F11</kbd> 切换全屏，按 <kbd>Esc</kbd> 退出全屏。</p>
+<aside><strong>离开电脑前先点“停止共享”。</strong> 授权后双方都需在场，也都可以随时断开。受助方屏幕上会常驻共享栏，显示本次协助的已用时间。点“收回控制”会停用远程键鼠，对方仍能看到画面。要结束本次共享，请点“停止共享”或关闭共享栏。共享栏显示快捷键时，也可以按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F12</kbd> 停止。协助方可点“断开”。</aside>
+<h3>为什么协助到 15 分钟仍会断开？</h3>
+<p><b>请双方都更新至 v0.4.1。</b> 这个版本取消了电脑异地协助授权后的单次 15 分钟固定时限。只要一端仍运行旧版，旧版就会按原时限断开。邀请的 5 分钟有效期和 60 秒授权确认时间保持不变。</p>
+<p>受助电脑锁屏、睡眠或休眠，连接掉线，或任一方退出云桥，都会结束共享。需要继续时，请重新生成邀请、核对身份并授权。</p>
+<h3>异地协助的网络与隐私</h3>
+<p>异地协助使用 iroh 公共中继并自动尝试直连。传输内容经过端到端加密，中继无法读取共享内容。双方可能看到彼此的 IP 地址，中继可见 IP 地址、连接时间和数据量等元数据。免费公共中继仅适合开发测试和个人业余使用，带宽仍有限制，不保证持续在线或随时可用。请勿共享敏感资料。</p>
+<div class="links"><a href="https://docs.iroh.computer/iroh-services/relays/public" target="_blank" rel="noopener noreferrer">iroh 公共中继与隐私说明</a></div>
+</section>
+<section id="network">
+<h2><span>03</span>其他连接方式</h2>
+<h3>异地协助无法连接时，可试微软快速助手</h3>
+<p>双方在“远程协助”里点“微软快速助手”，也可以在 Windows 按 <kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>Q</kbd>。这次由<b>协助方</b>按微软提示登录、生成安全代码，接受帮助的人输入代码后决定是否共享和允许操作。请在快速助手里结束这次连接。两款程序的代码不能混用。</p>
+<div class="links"><a href="https://support.microsoft.com/zh-cn/windows/apps/solve-pc-problems-remotely-using-quick-assist" target="_blank" rel="noopener noreferrer">微软官方操作说明</a></div>
+<h3>手机触控和自有设备的 Tailscale 网络</h3>
+<p>如需<a href="#mobile">手机触控</a>，请在自己的两台设备上安装并开启 Tailscale，登录同一个私人网络，确认设备在线且允许互访。电脑之间的“异地协助”和“MC 连接”均可跳过这一步。</p>
+<p>不要把登录凭据交给他人，或让陌生人加入你的私人网络。确需跨账号使用时，先了解如何仅共享指定设备、限制访问并在结束后撤销。</p>
+<div class="links"><a href="https://tailscale.com/download" rel="noopener noreferrer" target="_blank">Tailscale 官方下载</a><a href="https://tailscale.com/docs/how-to/quickstart" rel="noopener noreferrer" target="_blank">快速入门</a><a href="https://tailscale.com/docs/features/sharing" rel="noopener noreferrer" target="_blank">指定设备共享</a></div>
+</section>
+<section id="mobile">
+<h2><span>04</span>手机触控</h2>
+<p>手机或平板用浏览器连接，无需在手机上运行 EXE。电脑端仍需有人确认。</p>
+<ol class="steps">
+<li><strong>让两端连上 Tailscale</strong>即使在同一 Wi-Fi 下，手机触控也需要 Tailscale。电脑打开“手机触控”，点“刷新网络”，确认已连接后点“生成扫码邀请”。</li>
+<li><strong>用手机扫码</strong>使用系统相机扫码，在浏览器打开完整链接，点“申请连接”。无法扫码时，可点电脑上的“复制手机链接”，私发给协助方。请勿公开二维码或完整链接。</li>
+<li><strong>核对 6 位码，再由电脑端确认</strong>获得控制后，轻点是左击，按住可以拖动。先点“右击”再点目标，可右击一次。“上滚”“下滚”和“常用键”可操作菜单和页面。横屏更适合看文字。请让浏览器保持在前台，切到后台会结束连接。</li>
+</ol>
+<aside><strong>手机端只通过 Tailscale 连接。</strong> 页面使用 HTTP，传输保护依赖 Tailscale 的加密隧道。不要把链接改成公网地址。结束请点手机上的“断开”或电脑上的“停止共享”。</aside>
+</section>
+<section id="personal">
+<h2><span>05</span>我的电脑</h2>
+<p>从外面登录自己的 Windows 电脑时，可以使用系统远程桌面。该功能有独立的 Windows 登录和授权流程，云桥的一次性邀请不适用于这里。</p>
+<ol class="steps">
+<li><strong>先在目标电脑上准备</strong>确认系统支持作为远程桌面主机，例如 Windows 专业版。家庭版只能作为连接端。仅在确有需要时，点“我的电脑”里的“本机远程桌面设置”，由机主启用并确认允许登录的账户。使用 Tailscale 时可点“复制本机地址”。让电脑保持开机、联网且不休眠。</li>
+<li><strong>再在当前电脑上连接</strong>在“我的电脑”输入目标的局域网或 Tailscale IPv4 地址，不加端口或网址前缀。点“打开远程桌面”启动系统连接程序 <code>mstsc</code>。核对目标，再按 Windows 提示使用已授权的账户登录。</li>
+</ol>
+<p class="muted">只想让朋友临时查看你正在操作的画面，建议用“远程协助”。系统远程桌面可能锁定本地会话。长期不用时可在目标电脑上关闭远程桌面。</p>
+<div class="links"><a href="https://support.microsoft.com/zh-cn/windows/experience/connectivity-networking/how-to-use-remote-desktop" rel="noopener noreferrer" target="_blank">微软远程桌面设置指南</a></div>
+</section>
+<section id="games">
+<h2><span>06</span>游戏串流</h2>
+<p>想串流游戏画面和声音时，“游戏串流”提供两个独立工具的下载及启动入口。它们需要另行安装、配置和配对。</p>
+<ol class="steps">
+<li><strong>游戏电脑安装 Sunshine</strong>点“下载 Sunshine”，从官方获取软件，安装后启动。回到云桥点“打开本机管理页”，默认地址为 <code>https://localhost:47990</code>。首次使用要设置自己的管理账户和密码。不要把管理页开放到公网。</li>
+<li><strong>操作设备安装 Moonlight</strong>电脑端点“下载 Moonlight”，安装后点“打开 Moonlight”。装在自选目录时，请从该目录手动启动。手机和平板请从 Moonlight 官网选择对应商店。建议先在同一局域网配对，找不到主机时可手动添加其局域网地址。</li>
+<li><strong>由主机确认配对</strong>在 Moonlight 选中游戏电脑，把显示的 PIN 输入这台电脑的 Sunshine 配对页面，再选择桌面或游戏试播。异地使用时先确认两端 Tailscale 可以直连，再尝试添加主机的 Tailscale 地址。</li>
+</ol>
+<p class="muted">配对可能持续有效。只允许自己信任的设备配对，结束时在 Moonlight 退出串流，不再使用的设备请从 Sunshine 移除。画质、声音与延迟取决于硬件、网络和串流设置。</p>
+<div class="links"><a href="https://github.com/SunshineStream/Sunshine/releases" target="_blank" rel="noopener noreferrer">Sunshine 官方发布页</a><a href="https://docs.lizardbyte.dev/projects/sunshine/latest/md_docs_2getting__started.html" target="_blank" rel="noopener noreferrer">Sunshine 安装配置</a><a href="https://moonlight-stream.org/" target="_blank" rel="noopener noreferrer">Moonlight 官网</a><a href="https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide" target="_blank" rel="noopener noreferrer">Moonlight 配对指南</a></div>
+</section>
+<section id="help">
+<h2><span>07</span>使用帮助</h2>
+<dl>
+<div><dt>怎么切换浅色和深色？</dt><dd>在云桥窗口的侧栏底部，点“浅色”或“深色”切换外观。云桥会在本机记住你的选择，下次打开时继续使用。两台电脑可各自设置。</dd></div>
+<div><dt>从旧版升级</dt><dd>若装过旧版云桥，请先退出程序，在 Windows 的“已安装的应用”中卸载旧版，再运行新版安装程序。使用便携版时，退出旧版并把新版解压到新目录即可。两端都请切换到 v0.4.1 后再试 MC 连接或远程协助。</dd></div>
+<div><dt>哪一个文件发给对方？</dt><dd>建议双方使用已安装 .NET Framework 4.8 或更新版的 Windows x64 电脑。双方都可以直接运行便携版 <code>YunQiao.exe</code>。程序内置使用说明。如果同目录没有 <code>使用说明.html</code>，点击“使用帮助”里的“查看使用说明”后可另存一份。想要开始菜单入口时，可改用 <code>YunQiao-Setup.exe</code>，由使用者亲自确认安装。安装仅对当前用户生效，不会设置开机自启或授权他人连接。要卸载时，在 Windows 的“已安装的应用”中搜索“云桥协助”。如缺少运行库，请访问<a href="https://dotnet.microsoft.com/zh-cn/download/dotnet-framework/net48" target="_blank" rel="noopener noreferrer">微软 .NET Framework 4.8 运行时下载页</a>。</dd></div>
+<div id="component"><dt>为什么有 YunQiao.Network.exe？</dt><dd>异地联机和异地协助使用随云桥提供的网络组件 <code>YunQiao.Network.exe</code>。云桥会将它解压至当前用户的临时目录并启动，连接结束后尝试清理。若启动失败，请核对程序来源、版本、完整性和临时目录权限，无需单独下载组件。</dd></div>
+<div><dt>邀请码失效或无法连接</dt><dd>MC 邀请请查看<a href="#mc">联机排查</a>。<code>YQ2-</code> 需要双方联网。中继暂时不可用时请稍后重试，或选择<a href="#network">其他连接方式</a>。<code>YQ1-</code> 请检查局域网地址与设备互访。邀请被拒绝、已用过、超时或收到过多无效请求后，请先再次确认对方身份，再重新邀请。手机链接必须保留 <code>#</code> 及其后面的内容。</dd></div>
+<div><dt>防火墙提示怎么处理？</dt><dd>仅在确认应用来源、网络和连接对象可信时允许必要的访问。MC 异地联机和异地协助无需手动映射端口。MC 局域网连接使用 TCP 47258。局域网电脑协助使用 TCP 47256 和 TLS 1.2。手机页面使用 TCP 47257，限定 Tailscale。请保留防火墙，不要向公网转发这些端口或远程桌面端口。</dd></div>
+<div><dt>看得到画面，但控制不了</dt><dd>检查是否显示“仅观看”。如果确实需要操作，请结束这次共享、重新发起邀请，并由机主主动选择“允许控制”。部分系统快捷键、锁屏、安全桌面和管理员窗口无法远程操作。</dd></div>
+<div><dt>哪些功能免费？</dt><dd>云桥协助 v0.4.1 本身免费。MC 连接和电脑远程协助无需注册云桥账号或另装组网工具。游戏需自行准备。异地连接使用的免费公共中继仅适合开发测试和个人业余使用，限速且不保证可用。手机触控仍需 Tailscale。Windows 版本、第三方服务和移动数据可能带来额外成本。Tailscale 有适合个人使用的免费方案，适用范围以<a href="https://tailscale.com/pricing" rel="noopener noreferrer" target="_blank">官方套餐说明</a>为准。</dd></div>
+</dl>
+<aside class="warn"><strong>本版验证范围</strong>　两台真实电脑异地进入 Java 版世界和远程协助均仍待验收。手机跨网操作及游戏串流也尚未实测。建议先用新建的测试世界试联机。远程协助请选择信任的亲友，先用“仅观看”短时试连。</aside>
+</section>
+<footer><a class="up" href="#top">返回顶部 ↑</a>云桥协助 v0.4.1　·　发布者 MC-林一格<br>反馈邮箱 <a href="mailto:hamburgerJimmy@outlook.com">hamburgerJimmy@outlook.com</a>。说明可离线阅读，打开外部链接需要联网。</footer>
+</main>
+</div>
+</body>
+</html>

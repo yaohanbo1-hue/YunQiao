@@ -1,0 +1,94 @@
+<div align="center">
+<img src="./assets/logo.png" alt="云桥标志" width="70">
+
+# 云桥协助 · YunQiao
+
+**邀请好友加入你的 Java 版单人世界，或在机主同意后帮忙操作电脑。**
+
+Windows 10 / 11 x64　·　v0.4.1 免费测试版　·　MC-林一格 出品
+
+<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Setup.exe"><img alt="下载安装版" src="./assets/setup.svg" width="182"></a>
+<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao.exe"><img alt="下载免安装版" src="./assets/portable.svg" width="182"></a>
+
+[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](./GUIDE.md)　·　[版本说明](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.4.1)　·　[常见问题](https://yaohanbo1-hue.github.io/YunQiao/#faq)
+
+<img src="./assets/islands.png" width="540" alt="云桥插画，山间吊桥连接树岛与小屋">
+</div>
+
+## 下载与安装
+
+双方都用 **v0.4.1**。每台电脑选一种即可，需要 .NET Framework 4.8 或更高版本。
+
+| 文件 | 大小 | 适合的场景 |
+| --- | ---: | --- |
+| [安装版 YunQiao-Setup.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Setup.exe) | 12.82 MiB | 经常使用，添加开始菜单入口，仅当前 Windows 用户安装 |
+| [免安装版 YunQiao.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao.exe) | 12.73 MiB | 想先试一次，下载后直接打开 |
+| [便携包 YunQiao-Portable-0.4.1.zip](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Portable-0.4.1.zip) | 5.40 MiB | 附离线说明，完整解压后打开 YunQiao.exe |
+
+先退出旧版。已安装旧版时，在 Windows「已安装的应用」中卸载旧版再安装。免安装版放进新文件夹即可。GitHub 自动生成的 **Source code** 压缩包只有本仓库内容，运行软件请选上面的文件。
+
+> [!IMPORTANT]
+> 当前版本未进行代码签名。请检查下载来源，按[校验步骤](./GUIDE.md#下载与安装)比对 [SHA256.txt](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/SHA256.txt)。遇到安全警告时保留系统防护，无法确认来源或校验不一致时不要运行。
+
+## 我和好友怎么联机？
+
+**只玩游戏，打开「更多连接」里的 MC 连接就够了。** 不需要开启远程控制、不用注册云桥账号，也不用另装 Tailscale。双方需要自己准备 Minecraft Java 版和可以进行多人游戏的账号。
+
+| 房主 | 加入的好友 |
+| --- | --- |
+| 1. 打开单人世界，按 Esc 选择「对局域网开放」，记下聊天栏端口。新版可在「世界选项」里开启。 | 1. 打开云桥，在「加入世界」选择启动器实际使用的实例。 |
+| 2. 在「创建邀请」选对实例，核对世界端口，生成并私发 MC3- 邀请。 | 2. 在 5 分钟内粘贴完整邀请，点「检查并加入」。 |
+| 3. 通话核对六位数字，确认版本和模组差异无误后点「允许加入」。 | 3. 在自己的电脑上核对同样的信息，点「继续连接」。 |
+| 4. 保持世界和云桥运行。结束时断开云桥并关掉游戏的局域网开放。 | 4. 启动选好的游戏实例，在「多人游戏」里找「云桥 · 好友的世界」。没有显示就使用云桥给出的本机地址直接连接。 |
+
+[实例选哪个？](./GUIDE.md#选择游戏实例) · [缺少模组怎么办？](./GUIDE.md#核对模组) · [看不到世界怎么办？](./GUIDE.md#常见问题)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/mc-dark.png">
+  <img src="./assets/mc.png" alt="云桥 MC 联机创建邀请页，使用模拟实例与端口" width="920">
+</picture>
+
+<details><summary>展开查看游戏实例库、模组核对和远程协助界面</summary>
+
+以下均为模拟截图，图中端口、路径、核对码仅用于演示。
+
+![搜索游戏实例](./assets/library.png)
+![模组差异核对](./assets/review-dark.png)
+![远程协助](./assets/remote.png)
+
+</details>
+
+## 远程协助怎么授权和停止？
+
+1. 机主关掉私密窗口和通知，打开「远程协助 → 接受协助」，生成 YQ2- 一次性邀请，只私发给信任的人。
+2. 协助方在「协助他人」粘贴邀请并请求连接。双方通过通话核对六位数字。数字不一致请立即取消。
+3. 机主需在 60 秒内明确选择权限。**仅观看也会分享整个主屏幕**。选择「允许控制」后，协助方才可以操作鼠标和键盘。
+4. 双方均可结束。机主点击「收回控制」后对方仍能观看，请点「停止共享」结束。双方都升级后，已授权的电脑异地协助没有固定时长限制。锁屏、休眠或掉线超时也会断开，再连需重新邀请。
+
+不支持无人值守。不要向陌生人透露邀请码、确认码、密码、短信验证码或付款信息。[查看完整协助教程](./GUIDE.md#电脑远程协助)
+
+## 其他入口
+
+| 功能 | 使用条件 |
+| --- | --- |
+| [手机触控](https://yaohanbo1-hue.github.io/YunQiao/manual.html#mobile) | 手机和电脑均需要 Tailscale，扫码后在浏览器中申请连接 |
+| [我的电脑](https://yaohanbo1-hue.github.io/YunQiao/manual.html#personal) | 使用 Windows 远程桌面登录已获授权的设备，目标设备须支持主机模式 |
+| [游戏串流](https://yaohanbo1-hue.github.io/YunQiao/manual.html#games) | 另装 Sunshine 与 Moonlight，按各自流程配对 |
+| 外观 | 侧栏底部切换浅色与深色，本机会记住选择 |
+
+## 上手前请留意
+
+- **连接范围**　当前 MC 邀请供一位好友使用。房主仍要保持游戏开启。局域网内的其他人可能通过游戏原有的入口加入。请备份存档，先在新建世界测试。
+- **网络与隐私**　异地配对使用 [iroh 公共中继](https://docs.iroh.computer/iroh-services/relays/public)，连接后尝试直连。公共中继用于开发测试和个人业余使用，会限速且不保证始终可用。好友和中继可能看到 IP 地址。无需把远程桌面端口映射到公网。
+- **模组兼容性**　双方交换版本、加载器及模组元数据与指纹，不自动传送或安装模组。检查不能保证所有配置兼容。
+- **验证范围**　已完成本地回环、模拟画面与输入、中继路径和界面测试。两台真实电脑异地进入世界、长期远控和真机手机操作仍待验证。本版未做独立安全审计。
+
+## 反馈与许可
+
+[普通问题和建议](https://github.com/yaohanbo1-hue/YunQiao/issues/new/choose) · [私下反馈安全问题](./SECURITY.md) · [隐私说明](./PRIVACY.md) · [第三方许可](./legal/)
+
+发布者 **MC-林一格**　联系邮箱 [hamburgerJimmy@outlook.com](mailto:hamburgerJimmy@outlook.com)。请用打码的简短描述反馈，不要附带完整日志、邀请码或私人信息。
+
+本仓库用于分发免费测试版、维护网站和使用文档。程序内可从「使用帮助 → 开源许可」查看第三方许可。
+
+云桥协助为独立工具，非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，与二者无关联。

@@ -1,0 +1,39 @@
+name: 问题与建议
+description: 反馈安装、联机、界面等问题，或提出功能建议
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里是公开页面。** 请勿提交邀请码、二维码、地址、用户名、私人路径、完整日志或未打码截图。安全问题请按 [安全反馈说明](https://github.com/yaohanbo1-hue/YunQiao/blob/main/SECURITY.md) 私下联系。
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 功能
+      options:
+        - 下载或安装
+        - MC 联机或实例选择
+        - 远程协助
+        - 其他工具
+        - 网站与教程
+        - 功能建议
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 云桥版本与系统版本
+      placeholder: 例如 v0.4.1、Windows 11 x64
+  - type: textarea
+    id: steps
+    attributes:
+      label: 你想完成什么？实际发生了什么？
+      description: 说明操作步骤、卡住的位置和预期效果。MC 问题可写双方游戏版本和加载器。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 发布前确认
+      options:
+        - label: 我已移除个人信息和连接凭证。
+          required: true
