@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>云桥协助 · 使用说明 · v0.5.0</title>
+<title>云桥协助 · 使用说明 · v0.6.0</title>
 <style>
 :root{--ink:#112f42;--green:#106f63;--body:#314d50;--sub:#526b6f;--line:#dbe6e3;--tint:#eaf7f2;--paper:#fff}
 *{box-sizing:border-box}
@@ -83,9 +83,9 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 <header>
 <div class="wrap">
 <div>
-<div class="brand"><svg viewBox="0 0 128 128" aria-hidden="true"><rect x="2" y="2" width="124" height="124" rx="29" fill="#178977"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"><path d="M25 65C30 44 51 35 85 39M74 24L91 40 74 55" stroke="#fff"/><path d="M103 63C98 84 77 93 43 89M54 104L37 88 54 73" stroke="#8ffad4"/></g></svg>云桥协助 <span>v0.5.0　免费测试版</span></div>
+<div class="brand"><svg viewBox="0 0 128 128" aria-hidden="true"><rect x="2" y="2" width="124" height="124" rx="29" fill="#178977"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"><path d="M25 65C30 44 51 35 85 39M74 24L91 40 74 55" stroke="#fff"/><path d="M103 63C98 84 77 93 43 89M54 104L37 88 54 73" stroke="#8ffad4"/></g></svg>云桥协助 <span>v0.6.0　免费测试版</span></div>
 <h1>两地的朋友，也能一起玩单人世界</h1>
-<p>双方准备好 Java 版和云桥，在<a href="#mc">“MC 连接”</a>里私发一次性邀请。想请亲友看电脑，请单独发起<a href="#assist">远程协助</a>。这两项异地功能都无需另装组网工具或注册云桥账号。</p>
+<p>双方准备好 Java 版和云桥，在<a href="#mc">“MC 连接”</a>里私发一次性邀请。想请亲友看电脑，请单独发起<a href="#assist">远程协助</a>。也可用<a href="#mobile">手机或平板扫码直连</a>。这些方式均无需注册云桥账号。</p>
 </div>
 <svg class="illustration" viewBox="0 0 268 156" fill="none" aria-hidden="true">
 <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -117,7 +117,7 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 <main>
 <section id="mc">
 <h2><span>01</span>MC 连接</h2>
-<p>两台 Windows x64 电脑都打开云桥 v0.5.0，进入<strong>“更多连接” → “MC 连接”</strong>。房主的电脑运行单人世界，一次可邀请一位朋友。双方自备支持多人游戏的 Minecraft Java 版账号，使用相同的游戏版本和兼容的整合包。暂不支持基岩版。</p>
+<p>两台 Windows x64 电脑都打开云桥 v0.6.0，进入<strong>“更多连接” → “MC 连接”</strong>。房主的电脑运行单人世界，一次可邀请一位朋友。双方自备支持多人游戏的 Minecraft Java 版账号，使用相同的游戏版本和兼容的整合包。暂不支持基岩版。</p>
 <aside><strong>异地用 <code>MC3-</code>，同一局域网也可用 <code>MC2-</code>。</strong> 房主默认选“异地联机”，朋友粘贴邀请后自动匹配。若在同一可信局域网，房主可改选局域网地址，直接连接，不经过公共中继。<strong>联机不需要“允许控制”</strong>，也不会共享屏幕和键鼠。</aside>
 <h3>发邀请前，先了解哪些信息会共享</h3>
 <p>异地联机会使用 iroh 公共中继，并自动尝试两台电脑直连。传输内容经过端到端加密。好友可能看到你的网络地址，中继能看到 IP 地址、连接时间和数据量等信息。<b>公共中继免费、限速，仅适合开发测试和业余使用。</b> 连接成功率、速度与持续可用性均无保证。请勿用它传输敏感信息。</p>
@@ -129,7 +129,7 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 <h3>从打开世界到朋友加入</h3>
 <ol class="steps">
 <li><strong>房主打开世界</strong>进入单人世界，按 <kbd>Esc</kbd>，选择“对局域网开放”，确认开启。若看到“世界选项”，例如 Java 版 26.3，请进入其中的“多人游戏”，将联机范围设为本地局域网（LAN）。记下游戏提示的本次端口，保持世界运行。</li>
-<li><strong>房主创建邀请</strong>打开“更多连接” → “MC 连接” → “创建邀请”。点“游戏实例”，从<a href="#instances">实例库</a>选择刚打开的世界所用的实例。在“联机方式”里保留默认的“异地联机”，点“检测端口”。核对端口，必要时手动输入，再点“生成 MC 邀请”。</li>
+<li><strong>房主创建邀请</strong>打开“更多连接” → “MC 连接” → “创建邀请”。点“游戏实例”，从<a href="#instances">实例库</a>选择刚打开的世界所用的实例。在“联机方式”里保留默认的“异地联机”，点“检测端口”。有多个世界或端口与原值不同时，点“选择端口”，按聊天栏中的数字选择或手动输入。核对无误后点“生成 MC 邀请”。</li>
 <li><strong>加入方检查邀请</strong>房主点“复制 MC 邀请”，把完整的 <code>MC3-</code> 邀请（局域网为 <code>MC2-</code>）私发给这位朋友。邀请有效期为 <b>5 分钟</b>，仅可用一次。朋友打开“MC 连接” → “加入世界”，从自己的实例库选择准备启动的游戏实例，点“粘贴邀请”填入整段邀请码，再点“检查并加入”。</li>
 <li><strong>双方在 3 分钟内核对并确认</strong>通过熟悉的语音渠道确认彼此身份，核对两边显示的 6 位数字，再对照模组差异。若游戏版本、加载器或必需模组不一致，先取消，分别从可信来源调整后再邀请。可在“模组对比”中搜索模组 ID 或版本，点击“查找下一处”定位。核对无误后，双方分别勾选页面下方的确认框。有差异且无法判断时，点“取消”。房主点“允许加入”，朋友点“继续连接”，需要双方都同意。</li>
 <li><strong>加入方回到游戏</strong>保持两端云桥运行。右上角的“已直连”或“经公共中继”说明两台电脑的连接方式，是否进入世界请以游戏内的玩家列表为准。看到“可以打开游戏了”，启动所选实例并打开 Java 版“多人游戏”，在局域网世界中找“云桥 · 好友的世界”并加入。若没有出现，在<b>加入方自己</b>的云桥窗口点“复制本机地址”，整段粘贴到游戏的“直接连接”中。不要粘贴邀请码。</li>
@@ -139,8 +139,8 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 <h3>进不去时，按卡住的位置排查</h3>
 <dl>
 <div><dt>检测不到端口</dt><dd>确认房主已真正开启局域网，世界仍在运行。按游戏本次提示输入 1024 至 65535 的端口，避免使用云桥的 47258 端口。重开世界时端口可能会变。</dd></div>
-<div><dt>无法启动内置连接组件</dt><dd>确认双方都在 Windows x64 上使用完整的 v0.5.0。参见<a href="#component">内置网络组件说明</a>，无需另装软件。</dd></div>
-<div><dt>发出邀请后没有反应</dt><dd>检查两端都是 v0.5.0，邀请完整、未使用、未超时。异地联机需要两端联网，公共中继拥堵或网络限制都可能导致失败。换用另一个可信网络，或稍后重新邀请。同一局域网的朋友可以改用 MC2-，访客 Wi-Fi 可能隔离设备。</dd></div>
+<div><dt>无法启动内置连接组件</dt><dd>确认双方都在 Windows x64 上使用完整的 v0.6.0。参见<a href="#component">内置网络组件说明</a>，无需另装软件。</dd></div>
+<div><dt>发出邀请后没有反应</dt><dd>检查两端都是 v0.6.0，邀请完整、未使用、未超时。异地联机需要两端联网，公共中继拥堵或网络限制都可能导致失败。换用另一个可信网络，或稍后重新邀请。同一局域网的朋友可以改用 MC2-，访客 Wi-Fi 可能隔离设备。</dd></div>
 <div><dt>模组有差异，或进服时报错</dt><dd>核对游戏实例、加载器及必需模组的版本。仅客户端使用的模组可能不同。云桥不会自动安装模组。它按独立 JAR 比较，不核对配置、内嵌依赖、数据包和服务器规则。没有列出差异也不能保证完全兼容。保留原整合包，用副本排查，先试同版本的原版测试世界。</dd></div>
 <div><dt>云桥连上了，列表里却没有世界</dt><dd>确认双方都已同意，先重新进入“多人游戏”，再试加入方的本机地址。此地址只在本次连接、这台电脑上有效，不能用它绕过异地网络故障。游戏报错时，记录错误文字，不要公开完整日志、邀请码或地址。以朋友真正进入世界为准。</dd></div>
 </dl>
@@ -161,7 +161,7 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 <p>“仅观看”会共享主屏幕的普通桌面。“允许控制”还会让对方使用受限的鼠标和键盘，可能打开或修改屏幕上的文件。云桥远程协助不传声音，不提供文件传输功能。</p>
 <p>协助方获准控制后，先点一下远程画面。按 <kbd>F11</kbd> 切换全屏，按 <kbd>Esc</kbd> 退出全屏。</p>
 <h3 id="quality">怎样开启 4K 低延迟模式？</h3>
-<p>两台 Windows x64 电脑都更新到 <b>v0.5.0</b>，重新邀请并由机主授权。电脑协助免费，授权后没有固定时长限制。选择“仅观看”也能用 4K。</p>
+<p>两台 Windows x64 电脑都更新到 <b>v0.6.0</b>，重新邀请并由机主授权。电脑协助免费，授权后没有固定时长限制。选择“仅观看”也能用 4K。</p>
 <ol class="steps">
 <li><strong>查看方点工具栏的“4K”</strong>默认档位是“均衡”。在局域网直连或异地直连时，云桥会自动尝试 H.264 硬件加速，目标最高为 <b>3840 × 2160、每秒 60 帧</b>。机主的主屏幕要实际使用 4K 分辨率，1080p 主屏不会放大到 4K。</li>
 <li><strong>看左上角的画面信息</strong>“H.264 硬解”表示正在使用硬件解码。旁边是实际接收分辨率和帧率（FPS）。试着滚动普通文档，观察帧率变化。静止时云桥会减少重复传输，帧率降低很正常。</li>
@@ -169,7 +169,7 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 </ol>
 <p><b>为什么显示 JPEG？</b> 机主需要支持 H.264 硬件编码，查看方需要支持硬件解码。若显卡或驱动不兼容、主屏旋转或尺寸超限、任一方使用旧版，或画面经过公共中继，云桥会使用 JPEG。更早的版本可能无法选择“4K”。两种格式均有损压缩。</p>
 <p><b>拖动时有延迟怎么办？</b> 实际帧率和延迟受双方硬件、屏幕刷新率、画面内容和网络带宽影响。请先尝试直连，仍卡顿时改用“清晰”或“均衡”，网络较慢时选“流畅”。</p>
-<p class="muted">4K 档最长边为 3840 像素，总像素不超过 8,294,400。此设置仅影响云桥电脑协助。首次使用硬件加速时，云桥将内置视频组件解压到 <code>%LOCALAPPDATA%\YunQiao\Video</code>，核对 SHA-256 后加载。无需另行下载。</p>
+<p class="muted">4K 档最长边为 3840 像素，总像素不超过 8,294,400。手机端可在浏览器中另选<a href="#mobile-quality">画质</a>。首次使用硬件加速时，云桥将内置视频组件解压到 <code>%LOCALAPPDATA%\YunQiao\Video</code>，核对 SHA-256 后加载。无需另行下载。</p>
 <aside><strong>离开电脑前先点“停止共享”。</strong> 授权后双方都需在场，也都可以随时断开。受助方屏幕上会常驻共享栏，显示本次协助的已用时间。点“收回控制”会停用远程键鼠，对方仍能看到画面。要结束本次共享，请点“停止共享”或关闭共享栏。共享栏显示快捷键时，也可以按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F12</kbd> 停止。协助方可点“断开”。</aside>
 <h3>为什么有时协助到 15 分钟就断开？</h3>
 <p><b>双方使用 v0.4.1 及以上版本时</b>，电脑异地协助在授权后不再有单次 15 分钟固定时限。如果一端仍运行更早的版本，该端会按原时限断开。邀请的 5 分钟有效期和 60 秒授权确认时间保持不变。</p>
@@ -183,26 +183,39 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 <h3>异地协助无法连接时，可试微软快速助手</h3>
 <p>双方在“远程协助”里点“微软快速助手”，也可以在 Windows 按 <kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>Q</kbd>。这次由<b>协助方</b>按微软提示登录、生成安全代码，接受帮助的人输入代码后决定是否共享和允许操作。请在快速助手里结束这次连接。两款程序的代码不能混用。</p>
 <div class="links"><a href="https://support.microsoft.com/zh-cn/windows/apps/solve-pc-problems-remotely-using-quick-assist" target="_blank" rel="noopener noreferrer">微软官方操作说明</a></div>
-<h3>手机触控和自有设备的 Tailscale 网络</h3>
-<p>如需<a href="#mobile">手机触控</a>，请在自己的两台设备上安装并开启 Tailscale，登录同一个私人网络，确认设备在线且允许互访。电脑之间的“异地协助”和“MC 连接”均可跳过这一步。</p>
+<h3>何时需要 Tailscale？</h3>
+<p><a href="#mobile">手机直连</a>、电脑之间的异地协助和 MC 连接都可以跳过这一步。如果手机无法直连，可改用“生成兼容邀请”。请先在自己的两台设备上安装并开启 Tailscale，登录同一个私人网络，确认设备在线且允许互访。</p>
 <p>不要把登录凭据交给他人，或让陌生人加入你的私人网络。确需跨账号使用时，先了解如何仅共享指定设备、限制访问并在结束后撤销。</p>
 <div class="links"><a href="https://tailscale.com/download" rel="noopener noreferrer" target="_blank">Tailscale 官方下载</a><a href="https://tailscale.com/docs/how-to/quickstart" rel="noopener noreferrer" target="_blank">快速入门</a><a href="https://tailscale.com/docs/features/sharing" rel="noopener noreferrer" target="_blank">指定设备共享</a></div>
 </section>
 <section id="mobile">
 <h2><span>04</span>手机触控</h2>
-<p>手机或平板用浏览器连接，无需在手机上运行 EXE。电脑端仍需有人确认。</p>
+<p>手机或平板用系统浏览器即可连接，<strong>无需安装云桥或 Tailscale</strong>。手机直连需要两端联网，电脑上需要 Microsoft Edge WebView2 运行时。授权后免费，不设固定时限。每次都需机主在电脑前确认。</p>
 <ol class="steps">
-<li><strong>让两端连上 Tailscale</strong>即使在同一 Wi-Fi 下，手机触控也需要 Tailscale。电脑打开“手机触控”，点“刷新网络”，确认已连接后点“生成扫码邀请”。</li>
-<li><strong>用手机扫码</strong>使用系统相机扫码，在浏览器打开完整链接，点“申请连接”。无法扫码时，可点电脑上的“复制手机链接”，私发给协助方。请勿公开二维码或完整链接。</li>
-<li><strong>核对 6 位码，再由电脑端确认</strong>获得控制后，轻点是左击，按住可以拖动。先点“右击”再点目标，可右击一次。“上滚”“下滚”和“常用键”可操作菜单和页面。横屏更适合看文字。请让浏览器保持在前台，切到后台会结束连接。</li>
+<li><strong>电脑生成一次性邀请</strong>先关掉私人窗口和通知。在“手机触控”中点“生成直连邀请”。用手机系统相机扫描二维码，或点“复制手机链接”，把完整链接私发给可信的协助者。邀请在 5 分钟内有效，只能使用一次。</li>
+<li><strong>手机点“申请连接”</strong>在系统浏览器打开链接。直连页面由 GitHub Pages 托管，地址应以 <code>https://yaohanbo1-hue.github.io/YunQiao/phone/</code> 开头。页面会从地址栏移除邀请片段，不要刷新或复制打开后的地址。</li>
+<li><strong>双方通话核对 6 位数字</strong>不一致就取消。确认一致后，机主在 60 秒内选“仅观看”或“允许控制”。两种方式都会共享整个主屏幕。手机看不到操作按钮时，请先检查是否为“仅观看”。</li>
+<li><strong>结束时主动断开</strong>手机点“断开”，或机主点“停止共享”。机主“收回控制”后仍在共享画面。手机浏览器失去焦点、离开前台或画面传输超时也会断开。需要继续时，请生成新邀请。</li>
 </ol>
-<aside><strong>手机端只通过 Tailscale 连接。</strong> 页面使用 HTTP，传输保护依赖 Tailscale 的加密隧道。不要把链接改成公网地址。结束请点手机上的“断开”或电脑上的“停止共享”。</aside>
+<h3>怎么操作电脑？</h3>
+<p><b>看清细节</b>　横屏时工具移到侧边。双指捏合缩放，双指一起移动可平移放大后的画面。也可点“放大”，点“适应”恢复全图。支持全屏的浏览器会显示“全屏”。</p>
+<p><b>操作键鼠</b>　获得控制后，轻点左击，按住约四分之一秒再移动可拖动。点“右击”后轻点目标可右击一次，再点“右击”可取消。“上滚”“下滚”在上一次指向的位置滚动。“常用键”提供方向键、回车、退格等。点“切换到字母和数字”可逐个发送 A–Z、0–9 按键。输入由电脑键盘布局与输入法决定，不同步剪贴板或整段文字。</p>
+<h3 id="mobile-quality">手机怎样选择 4K？</h3>
+<p>默认“均衡”。点“4K”后看画面旁的<strong>实际分辨率、格式和 FPS</strong>。“仅观看”也能切换。主屏为 1080p 时不会放大传成 4K，静止时更新可能减少。卡顿时试“清晰”“均衡”或“流畅”。</p>
+<p>直连时，电脑支持 H.264 硬件编码、浏览器支持相应 WebCodecs 解码，动态画面的目标上限才是 <b>3840 × 2160、每秒 60 帧</b>。手机上的“H.264”表示视频格式，是否使用硬件解码由浏览器和设备决定。不兼容时回退 JPEG，直连 4K 档使用 JPEG 时目标最高约 15 帧/秒。</p>
+<h3>扫码后连不上怎么办？</h3>
+<dl>
+<div><dt>电脑无法生成直连邀请</dt><dd>检查网络和 <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">微软 WebView2 运行时</a>，按需安装或更新，再生成邀请。手机端请用更新后的系统浏览器打开原始完整链接。</dd></div>
+<div><dt>手机直连失败</dt><dd>手机直连通过 PeerJS Cloud 配对，使用 Cloudflare、Google 的 STUN 服务探测连接。一次性密钥留在链接片段中，不交给配对服务。验证与 DTLS 指纹绑定，画面和输入通过 WebRTC 数据通道直连。对方及相关服务可见网络地址，配对服务可见协商信息。未配置 TURN 或其他公网中继，部分网络无法直连。</dd></div>
+<div><dt>改用 Tailscale 兼容模式</dt><dd>按<a href="#network">组网说明</a>让两台设备互通。在电脑的“手机触控”点“刷新”，再点“生成兼容邀请”，用手机重新扫码、申请并核对数字。该模式由电脑提供 HTTP 页面，传输保护依赖 Tailscale 隧道。可选 4K，使用 JPEG，每秒最多请求约 30 帧。不要把 TCP 47257 端口转发到公网。</dd></div>
+</dl>
+<aside><strong>请保密。</strong> 别公开二维码、完整邀请链接或核对码。切换画质不会改变授权。共享前关掉敏感窗口，处理密码或付款前停止共享。</aside>
 </section>
 <section id="personal">
 <h2><span>05</span>我的电脑</h2>
 <p>从外面登录自己的 Windows 电脑时，可以使用系统远程桌面。该功能有独立的 Windows 登录和授权流程，云桥的一次性邀请不适用于这里。</p>
 <ol class="steps">
-<li><strong>先在目标电脑上准备</strong>确认系统支持作为远程桌面主机，例如 Windows 专业版。家庭版只能作为连接端。仅在确有需要时，点“我的电脑”里的“本机远程桌面设置”，由机主启用并确认允许登录的账户。使用 Tailscale 时可点“复制本机地址”。让电脑保持开机、联网且不休眠。</li>
+<li><strong>先在目标电脑上准备</strong>确认系统支持作为远程桌面主机，例如 Windows 专业版。家庭版只能作为连接端。仅在确有需要时，点“我的电脑”里的“远程桌面设置”，由机主启用并确认允许登录的账户。在“本机地址”下选择双方互通的局域网或 Tailscale 网络，点“复制本机地址”。让电脑保持开机、联网且不休眠。</li>
 <li><strong>再在当前电脑上连接</strong>在“我的电脑”输入目标的局域网或 Tailscale IPv4 地址，不加端口或网址前缀。点“打开远程桌面”启动系统连接程序 <code>mstsc</code>。核对目标，再按 Windows 提示使用已授权的账户登录。</li>
 </ol>
 <p class="muted">只想让朋友临时查看你正在操作的画面，建议用“远程协助”。系统远程桌面可能锁定本地会话。长期不用时可在目标电脑上关闭远程桌面。</p>
@@ -223,19 +236,19 @@ h2,h3{break-after:avoid}aside,li,dl>div{break-inside:avoid}section{margin:0;padd
 <h2><span>07</span>使用帮助</h2>
 <dl>
 <div><dt>怎么切换浅色和深色？</dt><dd>在云桥窗口的侧栏底部，点“浅色”或“深色”切换外观。云桥会在本机记住你的选择，下次打开时继续使用。两台电脑可各自设置。</dd></div>
-<div><dt>从旧版升级</dt><dd>若装过旧版云桥，请先退出程序，在 Windows 的“已安装的应用”中卸载旧版，再运行新版安装程序。使用便携版时，退出旧版并把新版解压到新目录即可。两端都请切换到 v0.5.0 后再试 MC 连接或远程协助。</dd></div>
+<div><dt>从旧版升级</dt><dd>若装过旧版云桥，请先退出程序，在 Windows 的“已安装的应用”中卸载旧版，再运行新版安装程序。使用便携版时，退出旧版并把新版解压到新目录即可。两端都请切换到 v0.6.0 后再试 MC 连接或远程协助。</dd></div>
 <div><dt>哪一个文件发给对方？</dt><dd>建议双方使用已安装 .NET Framework 4.8 或更新版的 Windows x64 电脑。双方都可以直接运行便携版 <code>YunQiao.exe</code>。程序内置使用说明。如果同目录没有 <code>使用说明.html</code>，点击“使用帮助”里的“查看使用说明”后可另存一份。想要开始菜单入口时，可改用 <code>YunQiao-Setup.exe</code>，由使用者亲自确认安装。安装仅对当前用户生效，不会设置开机自启或授权他人连接。要卸载时，在 Windows 的“已安装的应用”中搜索“云桥协助”。如缺少运行库，请访问<a href="https://dotnet.microsoft.com/zh-cn/download/dotnet-framework/net48" target="_blank" rel="noopener noreferrer">微软 .NET Framework 4.8 运行时下载页</a>。</dd></div>
 <div id="component"><dt>为什么有 YunQiao.Network.exe？</dt><dd>异地联机和异地协助使用随云桥提供的网络组件 <code>YunQiao.Network.exe</code>。云桥会将它解压至当前用户的临时目录并启动，连接结束后尝试清理。若启动失败，请核对程序来源、版本、完整性和临时目录权限，无需单独下载组件。</dd></div>
 <div><dt>邀请码失效或无法连接</dt><dd>MC 邀请请查看<a href="#mc">联机排查</a>。<code>YQ2-</code> 需要双方联网。中继暂时不可用时请稍后重试，或选择<a href="#network">其他连接方式</a>。<code>YQ1-</code> 请检查局域网地址与设备互访。邀请被拒绝、已用过、超时或收到过多无效请求后，请先再次确认对方身份，再重新邀请。手机链接必须保留 <code>#</code> 及其后面的内容。</dd></div>
-<div><dt>防火墙提示怎么处理？</dt><dd>仅在确认应用来源、网络和连接对象可信时允许必要的访问。MC 异地联机和异地协助无需手动映射端口。MC 局域网连接使用 TCP 47258。局域网电脑协助使用 TCP 47256 和 TLS 1.2。手机页面使用 TCP 47257，限定 Tailscale。请保留防火墙，不要向公网转发这些端口或远程桌面端口。</dd></div>
-<div><dt>选了 4K，为什么没有每秒 60 帧？</dt><dd>先检查工具栏是否显示“H.264 硬解”。经过公共中继时使用 JPEG，无法启用 60 帧模式。直连也需要合适的显卡、驱动和足够的带宽。请在画面持续变化时观察 FPS，详见<a href="#quality">画质设置</a>。</dd></div>
-<div><dt>选了 4K，收到的画面怎么仍是 1080p？</dt><dd>先对照两端左下角的版本号，确认机主和查看方都已升级至 v0.5.0。再检查机主当前使用的主屏幕分辨率。只有副屏支持 4K，或主屏幕当前设置为 1080p 时，仍会收到较小的画面。详见<a href="#quality">电脑协助画质设置</a>。</dd></div>
+<div><dt>防火墙提示怎么处理？</dt><dd>仅在确认应用来源、网络和连接对象可信时允许必要的访问。MC 异地联机和异地协助无需手动映射端口。MC 局域网连接使用 TCP 47258。局域网电脑协助使用 TCP 47256 和 TLS 1.2。手机直连不需要手动映射端口，只有 Tailscale 兼容页面使用 TCP 47257。请保留防火墙，不要向公网转发这些端口或远程桌面端口。</dd></div>
+<div><dt>选了 4K，为什么没有每秒 60 帧？</dt><dd>手机请看<a href="#mobile-quality">手机画质说明</a>。电脑查看器先检查工具栏是否显示“H.264 硬解”。经过公共中继时使用 JPEG，无法启用 60 帧模式。直连也需要合适的显卡、驱动和足够的带宽。请在画面持续变化时观察 FPS，详见<a href="#quality">画质设置</a>。</dd></div>
+<div><dt>选了 4K，收到的画面怎么仍是 1080p？</dt><dd>电脑之间协助时，先对照两端左下角的版本号，确认机主和查看方都已升级至 v0.6.0。再检查机主当前使用的主屏幕分辨率。只有副屏支持 4K，或主屏幕当前设置为 1080p 时，仍会收到较小的画面。详见<a href="#quality">电脑协助画质设置</a>。</dd></div>
 <div><dt>看得到画面，但控制不了</dt><dd>检查是否显示“仅观看”。如果确实需要操作，请结束这次共享、重新发起邀请，并由机主主动选择“允许控制”。部分系统快捷键、锁屏、安全桌面和管理员窗口无法远程操作。</dd></div>
-<div><dt>哪些功能免费？</dt><dd>云桥协助 v0.5.0 本身免费。MC 连接和电脑远程协助无需注册云桥账号或另装组网工具。游戏需自行准备。异地连接使用的免费公共中继仅适合开发测试和个人业余使用，限速且不保证可用。手机触控仍需 Tailscale。Windows 版本、第三方服务和移动数据可能带来额外成本。Tailscale 有适合个人使用的免费方案，适用范围以<a href="https://tailscale.com/pricing" rel="noopener noreferrer" target="_blank">官方套餐说明</a>为准。</dd></div>
+<div><dt>哪些功能免费？</dt><dd>云桥协助 v0.6.0 本身免费。MC 连接和电脑远程协助无需注册云桥账号或另装组网工具。游戏需自行准备。MC 和电脑异地协助使用的免费公共中继仅适合开发测试和个人业余使用，限速且不保证可用。手机直连无需 Tailscale，兼容模式需要。Windows 版本、第三方服务和移动数据可能带来额外成本。Tailscale 有适合个人使用的免费方案，适用范围以<a href="https://tailscale.com/pricing" rel="noopener noreferrer" target="_blank">官方套餐说明</a>为准。</dd></div>
 </dl>
-<aside class="warn"><strong>本版验证范围</strong>　两台真实电脑异地进入 Java 版世界和远程协助均仍待验收，包括 4K 下的实际帧率与操作延迟。手机跨网操作及游戏串流也尚未实测。建议先用新建的测试世界试联机。远程协助请选择信任的亲友，先用“仅观看”短时试连。</aside>
+<aside class="warn"><strong>本版验证范围</strong>　两台真实电脑异地进入 Java 版世界和远程协助均仍待验收，包括 4K 下的实际帧率与操作延迟。同一台电脑上使用 WebView2 主机和 Edge 的 844 × 390 手机模拟视口直连，3840 × 2160 动态合成画面两轮各统计 600 帧，平均 59.84 和 58.83 FPS。此结果不代表真机、真实桌面或跨网表现。手机真机和游戏串流仍待实测。建议先用新建的测试世界试联机。远程协助请选择信任的亲友，先用“仅观看”短时试连。</aside>
 </section>
-<footer><a class="up" href="#top">返回顶部 ↑</a>云桥协助 v0.5.0　·　发布者 MC-林一格<br>反馈邮箱 <a href="mailto:hamburgerJimmy@outlook.com">hamburgerJimmy@outlook.com</a>。说明可离线阅读，打开外部链接需要联网。</footer>
+<footer><a class="up" href="#top">返回顶部 ↑</a>云桥协助 v0.6.0　·　发布者 MC-林一格<br>反馈邮箱 <a href="mailto:hamburgerJimmy@outlook.com">hamburgerJimmy@outlook.com</a>。说明可离线阅读，打开外部链接需要联网。</footer>
 </main>
 </div>
 </body>

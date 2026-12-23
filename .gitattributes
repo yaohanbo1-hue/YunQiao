@@ -1,0 +1,3 @@
+# Embedded integrity digests must match the exact bytes served by Pages.
+phone/*.js -text
+

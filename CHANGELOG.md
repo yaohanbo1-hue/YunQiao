@@ -1,8 +1,46 @@
-# 云桥协助 v0.5.0 · Windows 免费测试版
+# 云桥协助 v0.6.0 · Windows 免费测试版
 
 [下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](https://github.com/yaohanbo1-hue/YunQiao/blob/main/GUIDE.md)　·　[隐私与网络说明](https://github.com/yaohanbo1-hue/YunQiao/blob/main/PRIVACY.md)
 
 ## 选一个文件下载
+
+- [下载安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Setup.exe)　双击安装，提供开始菜单入口。
+- [下载免安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao.exe)　单个 EXE，双击使用。
+- [下载便携压缩包](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Portable-0.6.0.zip)　解压后运行，附离线说明。
+- [下载 SHA-256 校验清单](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/SHA256.txt)　校验同名文件。
+
+适用于 **Windows 10 / 11 x64，.NET Framework 4.8 或更高版本**。当前为未签名测试版。请保留系统防护，检查来源和文件完整性。GitHub 自动生成的 Source code 归档不含可运行的主程序。
+
+## v0.6.0 · 手机扫码直连电脑
+
+**手机无需安装云桥或 Tailscale。** 电脑上需要 Microsoft Edge WebView2 运行时，两端需联网。手机协助免费，授权后不限时，机主每次都要在场确认。
+
+1. 电脑点「手机触控 → 生成直连邀请」。手机系统相机扫码，或由机主私发完整链接。
+2. 用手机系统浏览器点「申请连接」。通话核对六位数字后，机主选「仅观看」或「允许控制」。不要公开邀请、核对码和屏幕内容。
+3. 双指缩放和平移，横屏查看大图。获得控制后，轻点左击，按住再拖动。可右击、滚动和使用常用键，也能逐个发送 A–Z、0–9 按键。输入由电脑的输入法和键盘布局决定，不同步剪贴板。
+4. 手机点「断开」或机主点「停止共享」。只收回控制仍会共享画面。手机页面失去焦点、进入后台或画面传输超时会断开。
+
+### 画质与连接
+
+- 手机查看器提供「流畅」「均衡」「清晰」「4K」，显示实际接收尺寸、格式和画面帧率。直连时电脑支持 H.264 硬件编码、浏览器支持相应 WebCodecs 解码，动态画面目标最高 **3840 × 2160、每秒 60 帧**。手机上的「H.264」表示视频格式，是否硬解由设备和浏览器决定。不兼容时回退 JPEG。低分辨率主屏不会被放大传成 4K。
+- 同机 WebView2 主机与 Edge 的 844 × 390 模拟手机视口直连，4K 合成画面约 59 FPS。真实桌面、跨网和手机真机表现仍待验证。
+- GitHub Pages 托管查看页。PeerJS Cloud 配对，Cloudflare 和 Google 提供 STUN。相关服务可见网络地址，配对服务可见协商信息。链接片段中的一次性密钥不发送给配对服务，验证绑定 DTLS 指纹。画面与输入走 WebRTC 直连，无 TURN 或其他公网中继。
+- 穿透失败可改用「Tailscale 兼容模式」。两端通过可信 Tailscale 网络互通后点「刷新 → 生成兼容邀请」。支持 4K JPEG，每秒最多请求约 30 帧。画面和操作分开发送。请勿将 TCP 47257 转发到公网。
+- 电脑远程协助保留低延迟硬件加速，减轻关键帧引起的卡顿。拒绝授权时，查看端会提示确认结果。
+- MC 连接优先采用手动拖入的实例。检测到多个世界或已有不同端口时，点「选择端口」按游戏内数字选择。迟到的自动检测不会覆盖手填值。
+- 「我的电脑」可以选择局域网或 Tailscale 地址，复制给同一可信网络中的设备。
+
+[手机图文教程](https://github.com/yaohanbo1-hue/YunQiao/blob/main/GUIDE.md#手机触控) · [上一版 v0.5.0](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.5.0) · [反馈问题](https://github.com/yaohanbo1-hue/YunQiao/issues/new/choose)
+
+---
+
+## 历史版本
+
+### 云桥协助 v0.5.0 · Windows 免费测试版
+
+[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](https://github.com/yaohanbo1-hue/YunQiao/blob/main/GUIDE.md)　·　[隐私与网络说明](https://github.com/yaohanbo1-hue/YunQiao/blob/main/PRIVACY.md)
+
+#### 选一个文件下载
 
 - [下载安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.5.0/YunQiao-Setup.exe)　双击安装，提供开始菜单入口。
 - [下载免安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.5.0/YunQiao.exe)　单个 EXE，双击使用。
@@ -11,7 +49,7 @@
 
 适用于 **Windows 10 / 11 x64，.NET Framework 4.8 或更高版本**。当前为未签名测试版。请保留系统防护，检查来源和文件完整性。GitHub 自动生成的 Source code 归档不含可运行的主程序。
 
-## v0.5.0 · 电脑协助新增低延迟硬件加速
+#### v0.5.0 · 电脑协助新增低延迟硬件加速
 
 **免费，授权后不限时。** 两台 Windows x64 电脑都更新到 v0.5.0，重新邀请并由机主授权。查看方在工具栏选择 **4K**。局域网直连和异地直连会自动尝试 H.264 硬件加速，默认画质仍为「均衡」。
 
@@ -23,8 +61,6 @@
 [查看新版画质设置](https://github.com/yaohanbo1-hue/YunQiao/blob/main/GUIDE.md#查看小字和切换画质) · [上一版 v0.4.2](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.4.2) · [反馈问题](https://github.com/yaohanbo1-hue/YunQiao/issues/new/choose)
 
 ---
-
-## 历史版本
 
 ### 云桥协助 v0.4.2 · Windows 免费测试版
 
