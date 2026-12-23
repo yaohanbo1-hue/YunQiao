@@ -1,25 +1,29 @@
-# 云桥协助 v0.4.1 · Windows 免费测试版
+# 云桥协助 v0.4.2 · Windows 免费测试版
 
 [下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](https://github.com/yaohanbo1-hue/YunQiao/blob/main/GUIDE.md)　·　[隐私与网络说明](https://github.com/yaohanbo1-hue/YunQiao/blob/main/PRIVACY.md)
 
 ## 选一个文件下载
 
-- [下载安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Setup.exe)　双击安装，提供开始菜单入口。
-- [下载免安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao.exe)　单个 EXE，双击使用。
-- [下载便携压缩包](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Portable-0.4.1.zip)　解压后运行，附离线说明。
-- [下载 SHA-256 校验清单](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/SHA256.txt)　校验同名文件。
+- [下载安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Setup.exe)　双击安装，提供开始菜单入口。
+- [下载免安装版](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao.exe)　单个 EXE，双击使用。
+- [下载便携压缩包](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Portable-0.4.2.zip)　解压后运行，附离线说明。
+- [下载 SHA-256 校验清单](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/SHA256.txt)　校验同名文件。
 
 适用于 **Windows 10 / 11 x64，.NET Framework 4.8 或更高版本**。当前为未签名测试版。请保留系统防护，检查来源和文件完整性。GitHub 自动生成的 Source code 归档不含可运行的主程序。
 
-## 这次更新了什么？
+## 新增 4K 画质与原大查看
 
-- 新增浅色和深色模式。侧栏底部可切换，本机记住选择，切换时保留填写的内容。
-- 重做设备页和帮助页，修复高缩放下部分按钮圆角的黑边、白角。实例选择器、模组差异提示和远程查看器适配两套主题。
-- 电脑异地协助取消授权后的 15 分钟固定时限，机主共享栏显示已用时长。双方都可以主动断开。邀请仍为 5 分钟有效，机主须在 60 秒内明确授权。
+1. 两台电脑先退出旧版。装过旧版请先卸载再安装，免安装版放到新文件夹即可。确认两端都显示 v0.4.2，重新邀请并由机主授权。
+2. 在查看端上方选择 **4K**，看左上角的实际接收分辨率。只有机主主屏实际使用 4K 时才能传来相应细节。1080p 主屏会保留原分辨率。
+3. 字还太小时点 **原大**，按 1:1 像素查看。拖动滚动条或按住鼠标中键平移，点 **适应** 恢复全图。原大模式中的中键不会发给对方。
 
-## 升级与试用
+默认仍为「均衡」。4K 使用有损 JPEG，长边上限 3840 像素，总像素上限 8,294,400。适合看小字和静态文档。直连目标上限约每秒 8 帧，公共中继约每秒 2 帧，实际可能明显更低。如果拖动卡顿，请改回「清晰」或「均衡」。画面完全相同时仅发送刷新通知，避免重复传输整屏。
 
-双方先退出旧版。安装版请先卸载旧版，再安装本版。免安装版放入新目录即可。请两端都升至 v0.4.1，旧版本仍会执行原有时限。
+早期机主与新版查看器连接时仍可使用原有三档画质。4K 仅适用于云桥 Windows 电脑远程协助，不改变游戏、手机触控、Windows 远程桌面或游戏串流。
+
+[4K 设置图文教程](https://github.com/yaohanbo1-hue/YunQiao/blob/main/GUIDE.md#查看小字和切换画质) · [合成小字对比图](https://github.com/yaohanbo1-hue/YunQiao/blob/main/assets/text-compare.png) · [上一版 v0.4.1](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.4.1)
+
+## 连接与隐私
 
 MC 联机使用「更多连接」下的 MC3- 邀请。仅支持 Java 版，游戏和账号自备。只玩游戏无需授权远程控制。远程协助请单独使用 YQ2- 邀请，只发给信任的人，通话核对数字后再选择权限。收回控制后仍在共享，点「停止共享」才会断开。
 

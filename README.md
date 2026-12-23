@@ -5,30 +5,36 @@
 
 **邀请好友加入你的 Java 版单人世界，或在机主同意后帮忙操作电脑。**
 
-Windows 10 / 11 x64　·　v0.4.1 免费测试版　·　MC-林一格 出品
+Windows 10 / 11 x64　·　v0.4.2 免费测试版　·　MC-林一格 出品
 
-<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Setup.exe"><img alt="下载安装版" src="./assets/setup.svg" width="182"></a>
-<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao.exe"><img alt="下载免安装版" src="./assets/portable.svg" width="182"></a>
+<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Setup.exe"><img alt="下载安装版" src="./assets/setup.svg" width="182"></a>
+<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao.exe"><img alt="下载免安装版" src="./assets/portable.svg" width="182"></a>
 
-[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](./GUIDE.md)　·　[版本说明](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.4.1)　·　[常见问题](https://yaohanbo1-hue.github.io/YunQiao/#faq)
+[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](./GUIDE.md)　·　[版本说明](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.4.2)　·　[常见问题](https://yaohanbo1-hue.github.io/YunQiao/#faq)
 
 <img src="./assets/islands.png" width="540" alt="云桥插画，山间吊桥连接树岛与小屋">
 </div>
 
 ## 下载与安装
 
-双方都用 **v0.4.1**。每台电脑选一种即可，需要 .NET Framework 4.8 或更高版本。
+双方都用 **v0.4.2**。每台电脑选一种即可，需要 .NET Framework 4.8 或更高版本。
 
 | 文件 | 大小 | 适合的场景 |
 | --- | ---: | --- |
-| [安装版 YunQiao-Setup.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Setup.exe) | 12.82 MiB | 经常使用，添加开始菜单入口，仅当前 Windows 用户安装 |
-| [免安装版 YunQiao.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao.exe) | 12.73 MiB | 想先试一次，下载后直接打开 |
-| [便携包 YunQiao-Portable-0.4.1.zip](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Portable-0.4.1.zip) | 5.40 MiB | 附离线说明，完整解压后打开 YunQiao.exe |
+| [安装版 YunQiao-Setup.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Setup.exe) | 12.83 MiB | 经常使用，添加开始菜单入口，仅当前 Windows 用户安装 |
+| [免安装版 YunQiao.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao.exe) | 12.74 MiB | 想先试一次，下载后直接打开 |
+| [便携包 YunQiao-Portable-0.4.2.zip](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Portable-0.4.2.zip) | 5.40 MiB | 附离线说明，完整解压后打开 YunQiao.exe |
 
 先退出旧版。已安装旧版时，在 Windows「已安装的应用」中卸载旧版再安装。免安装版放进新文件夹即可。GitHub 自动生成的 **Source code** 压缩包只有本仓库内容，运行软件请选上面的文件。
 
 > [!IMPORTANT]
-> 当前版本未进行代码签名。请检查下载来源，按[校验步骤](./GUIDE.md#下载与安装)比对 [SHA256.txt](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/SHA256.txt)。遇到安全警告时保留系统防护，无法确认来源或校验不一致时不要运行。
+> 当前版本未进行代码签名。请检查下载来源，按[校验步骤](./GUIDE.md#下载与安装)比对 [SHA256.txt](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/SHA256.txt)。遇到安全警告时保留系统防护，无法确认来源或校验不一致时不要运行。
+
+## 远程桌面上的字太小或太糊？
+
+**v0.4.2 新增 4K 和原大查看。** 两台 Windows 电脑更新并重新连接。机主同意后，查看方点击顶部「4K」，再点「原大」可按 1:1 像素查看局部。按住中键拖动或使用滚动条平移，点「适应」返回全图。
+
+左上角显示实际接收分辨率。机主主屏为 1080p 时仍传 1080p。4K 适合直连时看小字或静态文档，卡顿请切回「清晰」或「均衡」。[查看 4K 设置与限制](./GUIDE.md#查看小字和切换画质) · [小字对比图](./assets/text-compare.png)
 
 ## 我和好友怎么联机？
 

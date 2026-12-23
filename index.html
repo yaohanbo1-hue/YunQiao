@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/app.ico">
 <link rel="stylesheet" href="style.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('yunqiao-theme')||'light'}catch(e){}</script>
-<script defer src="site.js"></script>
+<script defer src="site.js?v=0.4.2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -36,12 +36,12 @@
 <main id="main">
 <section class="hero"><div class="wrap intro">
 <div class="pitch">
-<div class="release"><span></span> v0.4.1 免费测试版 <i></i> MC-林一格 出品</div>
+<div class="release"><span></span> v0.4.2 免费测试版 <i></i> MC-林一格 出品</div>
 <h1>邀请好友加入<br><em>你的单人世界</em></h1>
-<p>和朋友不在同一个局域网？两边打开云桥，私发一次性邀请码，核对模组后就能尝试联机。需要帮忙调配置时，还可以单独发起远程协助。</p>
+<p>和朋友不在同一个局域网？两边打开云桥，私发一次性邀请码，核对模组后就能尝试联机。要帮忙调配置，还能单独发起远程协助，支持 4K 画质。</p>
 <div class="actions">
-<a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Setup.exe"><svg><use href="#win"/></svg>下载安装版</a>
-<a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao.exe"><svg><use href="#down"/></svg>免安装版</a>
+<a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Setup.exe"><svg><use href="#win"/></svg>下载安装版</a>
+<a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao.exe"><svg><use href="#down"/></svg>免安装版</a>
 </div>
 <div class="platform">Windows 10 / 11 x64 <b>·</b> .NET Framework 4.8+ <b>·</b> <a href="#downloads">校验文件</a></div>
 </div>
@@ -70,23 +70,24 @@
 <dialog aria-label="界面大图"><button aria-label="关闭大图" class="round" id="close"><svg><use href="#cross"/></svg></button><img alt="放大的云桥界面" id="zoom"></dialog>
 </section>
 <section class="band" id="downloads"><div class="wrap section">
-<div class="section-head"><h2>下载云桥协助</h2><a href="https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.4.1">v0.4.1 发布说明 <svg><use href="#up"/></svg></a></div>
+<div class="section-head"><h2>下载云桥协助</h2><a href="https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.4.2">v0.4.2 发布说明 <svg><use href="#up"/></svg></a></div>
 <p>两端都用同一版本。首次安装选安装版，偶尔使用可以直接打开免安装版。</p>
 <div class="files">
-<article><h3>安装版</h3><small>YunQiao-Setup.exe · 12.82 MiB</small><p>添加开始菜单入口，仅为当前用户安装。若装过旧版，请先退出并卸载旧版。</p><a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Setup.exe"><svg><use href="#down"/></svg>下载安装版</a></article>
-<article><h3>免安装版</h3><small>YunQiao.exe · 12.73 MiB</small><p>只下载一个 EXE 文件。退出旧版后双击打开，程序内置使用说明。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao.exe"><svg><use href="#down"/></svg>下载免安装版</a></article>
-<article><h3>便携压缩包</h3><small>YunQiao-Portable-0.4.1.zip · 5.40 MiB</small><p>内含免安装版和离线说明。先解压到新文件夹，再打开 YunQiao.exe。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/YunQiao-Portable-0.4.1.zip"><svg><use href="#down"/></svg>下载 ZIP</a></article>
+<article><h3>安装版</h3><small>YunQiao-Setup.exe · 12.83 MiB</small><p>添加开始菜单入口，仅为当前用户安装。若装过旧版，请先退出并卸载旧版。</p><a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Setup.exe"><svg><use href="#down"/></svg>下载安装版</a></article>
+<article><h3>免安装版</h3><small>YunQiao.exe · 12.74 MiB</small><p>只下载一个 EXE 文件。退出旧版后双击打开，程序内置使用说明。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao.exe"><svg><use href="#down"/></svg>下载免安装版</a></article>
+<article><h3>便携压缩包</h3><small>YunQiao-Portable-0.4.2.zip · 5.40 MiB</small><p>内含免安装版和离线说明。先解压到新文件夹，再打开 YunQiao.exe。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/YunQiao-Portable-0.4.2.zip"><svg><use href="#down"/></svg>下载 ZIP</a></article>
 </div>
-<div class="trust"><strong>下载前请留意</strong>　这是未签名的免费测试版。请核对仓库与文件来源，保留系统安全防护。<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.1/SHA256.txt">下载 SHA-256 校验清单</a></div>
+<div class="trust"><strong>下载前请留意</strong>　这是未签名的免费测试版。请核对仓库与文件来源，保留系统安全防护。<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.4.2/SHA256.txt">下载 SHA-256 校验清单</a></div>
 <details><summary>怎么检查下载文件是否完整？</summary><p>打开下载目录，在地址栏输入 powershell 并回车。运行下方命令，免安装版或 ZIP 请替换文件名。对照校验清单中同名文件的 64 位十六进制值，若不一致请勿运行。校验用于检查文件一致性，不能替代数字签名。</p><pre><code>Get-FileHash -Algorithm SHA256 .\YunQiao-Setup.exe</code></pre></details>
 </div></section>
 <section class="wrap section" id="faq">
 <div class="section-head"><h2>常见问题</h2><a href="https://github.com/yaohanbo1-hue/YunQiao/issues/new/choose">提交反馈 <svg><use href="#up"/></svg></a></div>
+<details><summary>怎么用 4K 看清远程电脑上的小字？</summary><p>两端更新至 v0.4.2，重新发起并同意协助。查看方点工具栏「4K」，左上角显示实际接收分辨率。点「原大」查看 1:1 细节，按住中键拖动或用滚动条平移，点「适应」回到全图。若对方主屏为 1080p，就会按 1080p 传输。4K 适合静态阅读，直连目标上限约每秒 8 帧，公共中继约每秒 2 帧。实际帧率可能更低，卡顿时请换回「清晰」或「均衡」。<a href="manual.html#quality">画质说明</a> · <a href="assets/text-compare.png">小字对比图</a></p></details>
 <details open><summary>异地联机和远程协助需要 Tailscale 吗？</summary><p>两台 Windows 电脑之间的 MC 异地联机和远程协助只需云桥，无需注册云桥账号、手动映射端口或另装组网软件。手机触控仍需要 Tailscale，游戏串流需要 Sunshine 和 Moonlight。</p></details>
 <details><summary>「多人游戏」里看不到好友的世界怎么办？</summary><p>先确认房主仍在世界中、已对局域网开放，双方选对实例并通过了核对。加入方打开多人游戏并刷新，仍未出现时选「直接连接」，填自己云桥页面显示的本机地址和端口。不要把这个地址发给别人。<a href="manual.html#mc">查看联机排查</a></p></details>
 <details><summary>模组清单不一致，还能玩吗？</summary><p>先核对游戏版本和加载器，再查看缺少或版本不同的模组。仅客户端模组可能允许差异，内容模组不匹配可能导致进服失败。先备份存档，和好友统一整合包后重新邀请。云桥不替你传输或安装模组，也无法保证配置兼容。</p></details>
 <details><summary>对方拿到 MC 邀请就能操作我的电脑吗？</summary><p>不能。MC 联机与远程协助相互独立。协助需要另发邀请、通话核对六位数字并由机主主动授权。仅观看也会分享整个主屏幕。关闭私密窗口，拒绝陌生人请求。收回控制后仍在共享，点「停止共享」才会结束。</p></details>
-<details><summary>免费版有没有时间限制？连不上怎么办？</summary><p>云桥 v0.4.1 免费，授权后的电脑协助没有固定时限，双方均可断开。邀请只在 5 分钟内有效，远程授权需在 60 秒内确认。锁屏、休眠或连接超时可能中断协助。异地连接先通过 iroh 公共中继配对并尝试直连，中继限速且不保证在线。连不上可稍后重试。<a href="https://docs.iroh.computer/iroh-services/relays/public">中继使用说明</a></p></details>
+<details><summary>免费版有没有时间限制？连不上怎么办？</summary><p>云桥 v0.4.2 免费，授权后的电脑协助没有固定时限，双方均可断开。邀请只在 5 分钟内有效，远程授权需在 60 秒内确认。锁屏、休眠或连接超时可能中断协助。异地连接先通过 iroh 公共中继配对并尝试直连，中继限速且不保证在线。连不上可稍后重试。<a href="https://docs.iroh.computer/iroh-services/relays/public">中继使用说明</a></p></details>
 <details><summary>有哪些隐私和测试限制？</summary><p>好友和公共中继可能看到网络地址。联机会核对版本、模组标识和指纹，无需发送本机路径或模组文件。请勿公开邀请码、核对码或未打码截图。本版尚未完成两台真实电脑跨网进入游戏及长期远控验收，建议先用测试世界试连。<a href="https://github.com/yaohanbo1-hue/YunQiao/blob/main/PRIVACY.md">查看数据说明</a></p></details>
 </section>
 </main>
