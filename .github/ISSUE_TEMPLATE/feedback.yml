@@ -22,12 +22,12 @@ body:
     id: version
     attributes:
       label: 云桥版本与系统版本
-      placeholder: 例如 v0.4.2、Windows 11 x64
+      placeholder: 例如 v0.5.0、Windows 11 x64
   - type: textarea
     id: steps
     attributes:
       label: 你想完成什么？实际发生了什么？
-      description: 说明操作步骤、卡住的位置和预期效果。MC 问题可写双方游戏版本和加载器。
+      description: 说明操作步骤、卡住的位置和预期效果。MC 问题可写双方游戏版本和加载器。画面问题请抄下格式、分辨率和 FPS，无需发送桌面截图。
     validations:
       required: true
   - type: checkboxes
