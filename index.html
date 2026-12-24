@@ -12,9 +12,9 @@
 <meta property="og:image" content="https://yingji-ai.top/assets/mc.png">
 <meta property="og:url" content="https://yingji-ai.top/">
 <link rel="icon" href="assets/app.ico">
-<link rel="stylesheet" href="style.css?v=1.0.0">
+<link rel="stylesheet" href="style.css?v=1.0.0-touch1">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('yunqiao-theme')||'light'}catch(e){}</script>
-<script defer src="site.js?v=1.0.0"></script>
+<script defer src="site.js?v=1.0.0-touch1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -62,6 +62,10 @@
 <section class="wrap section" id="tour">
 <div class="section-head"><h2>跟着界面学会连接</h2><a href="manual.html">完整使用说明 <svg><use href="#up"/></svg></a></div>
 <div class="modes" role="group" aria-label="选择教程"><button data-mode="start" aria-pressed="true">快速开始</button><button data-mode="mc" aria-pressed="false">MC 联机</button><button data-mode="remote" aria-pressed="false">远程协助</button><button data-mode="phone" aria-pressed="false">手机触控</button><button data-mode="more" aria-pressed="false">更多工具</button></div>
+<div id="practice" hidden>
+<div><strong>用模拟桌面练手势</strong><p>试试触控板右击、拖动、滚动和 MC 按键。无需邀请码，练习不会连接电脑。</p></div>
+<a class="primary" href="practice.html">开始练习 <svg><use href="#up"/></svg></a>
+</div>
 <div class="tour-grid">
 <div class="steps" id="steps"><p>使用这个<a href="manual.html">图文指南</a>了解每个连接步骤。</p></div>
 <div class="demo"><button type="button" id="enlarge" aria-label="放大当前示例截图"><img id="shot" src="assets/center.png" width="1536" height="1020" alt="云桥连接中心，模拟界面"><span><svg><use href="#expand"/></svg></span></button>
@@ -84,7 +88,8 @@
 <div class="section-head"><h2>常见问题</h2><a href="https://github.com/yaohanbo1-hue/YunQiao/issues/new/choose">提交反馈 <svg><use href="#up"/></svg></a></div>
 <details open><summary>好友发来一长串字符，要粘贴到哪里？</summary><p>在「连接中心」里粘贴完整邀请，看看识别出来的是 MC 联机还是远程协助，确认来源后点「下一步」。6 位数字只用来通话核对。机主必须在场授权，联机不需要授权远程控制。</p></details>
 <details><summary>可以在开世界前核对模组吗？</summary><p>两人先在「MC 连接」选好自己的实例。点「模组工具」导出 .yqmods 清单，私发给好友后由对方导入对比。清单包含版本和文件指纹，不会传输模组或存档。<a href="manual.html#exchange">查看核对步骤</a></p></details>
-<details><summary>手机怎样扫码连接？连不上怎么办？</summary><p>双方联网，电脑安装了 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 运行时</a>后，点「手机触控 → 生成直连邀请」。手机用系统相机扫码或打开机主私发的完整链接，点「申请连接」。双方通话核对六位数字，一致后由机主选择权限。每次都需有人在电脑前确认。</p><p>GitHub Pages 托管手机页面，PeerJS Cloud 协助配对，画面走 WebRTC 直连。未配置 TURN 或其他公网中继。直连失败时，可让两台设备通过 Tailscale 互通，再点「生成兼容邀请」重新扫码。兼容模式支持 4K JPEG，每秒最多请求约 30 帧。<a href="manual.html#mobile">手机操作说明</a></p></details>
+<details><summary>手机怎样扫码连接？连不上怎么办？</summary><p>双方联网，电脑安装了 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 运行时</a>后，点「手机触控 → 生成直连邀请」。手机用系统相机扫码或打开机主私发的完整链接。确认直连页面地址是 https://yingji-ai.top/phone/ 后再点「申请连接」。遇到 HTTP 或证书警告请关闭页面。双方通话核对六位数字，一致后由机主选择权限。每次都需有人在电脑前确认。</p><p>GitHub Pages 托管手机页面，PeerJS Cloud 协助配对，画面走 WebRTC 直连。未配置 TURN 或其他公网中继。直连失败时，可让两台设备通过 Tailscale 互通，再点「生成兼容邀请」重新扫码。兼容模式支持 4K JPEG，每秒最多请求约 30 帧。<a href="manual.html#mobile">手机操作说明</a></p></details>
+<details><summary>怎样用手机点小按钮，录教程时能先练习吗？</summary><p>点击<a href="practice.html">手势练习</a>，用本地模拟桌面演示五个操作。获准控制后，手机直连页支持长按放大镜、独立触控板和「常用键 → MC 按键」。画面上双指缩放，触控板上双指轻点右击、滑动滚动。想临时防误触可点「暂停」，要结束共享请点「断开」。Windows v1.0.0 内置的兼容页沿用旧工具栏。</p></details>
 <details><summary>手机显示 H.264 就一定能达到 60 帧吗？</summary><p>手机上的「H.264」表示视频格式，硬件解码由设备和浏览器决定。选择「4K」后，电脑支持 H.264 硬件编码且浏览器支持相应 WebCodecs 解码，直连动态画面目标最高 4K 60 帧。不兼容时回退 JPEG。请看实际尺寸和 FPS，卡顿时试「均衡」或「流畅」。</p><p>同一台电脑上，WebView2 主机与 Edge 的 844 × 390 模拟手机视口直连，两轮 4K 合成画面各测 600 帧，平均绘制帧率分别为 59.59 和 59.32 FPS。此数据不代表真实桌面、真机或跨网体验。<a href="manual.html#mobile-quality">手机画质说明</a></p></details>
 <details><summary>电脑怎样开启 4K 低延迟协助？能一直保持 60 帧吗？</summary><p>两台 Windows x64 电脑都更新到 v1.0.0，机主同意后，查看方点「4K」。局域网直连和异地直连会自动尝试硬件加速。看到「H.264 硬解」说明已启用硬件解码，旁边显示实际接收分辨率和 FPS。点「统计」还能看到当前线路、视频码率和共享时长。</p><p>动态画面的目标上限为 3840 × 2160、每秒 60 帧。静止时会减少重复传输。实际帧率和延迟取决于屏幕刷新率、显卡、驱动和网络。机主需支持 H.264 硬件编码，查看方需支持硬件解码。使用公共中继、旧版、旋转或尺寸超限的主屏、硬件不兼容时使用 JPEG。卡顿时请改用「清晰」「均衡」或「流畅」。<a href="manual.html#quality">查看画质说明</a></p></details>
 <details><summary>选了 4K，为什么还是 1080p？怎么看清小字？</summary><p>请检查机主主屏幕当前的分辨率。1080p 主屏不会放大到 4K。手机双指缩放和平移，或点「放大」。电脑点「原大」按 1:1 像素查看，按住中键拖动或用滚动条平移，点「适应」回到全图。显示比例不会改变接收分辨率。<a href="assets/text-compare.png">小字对比图</a></p></details>

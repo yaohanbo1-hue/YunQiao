@@ -53,6 +53,11 @@ h2{font-size:clamp(26px,2.55vw,36px);line-height:1.4;letter-spacing:-.03em}
 .modes{flex-wrap:wrap;gap:30px;border-bottom:1px solid var(--line);margin:22px 0 34px}
 .modes button{padding:10px 3px 13px;font-weight:600;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px}
 .modes button:hover,.modes button[aria-pressed="true"]{color:var(--teal)}.modes button[aria-pressed="true"]{border-color:var(--teal)}
+#practice:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--soft);padding:18px 22px;border-radius:16px;margin:-12px 0 28px}
+#practice strong{font-size:18px}
+#practice p{margin:3px 0 0;font-size:15px;color:var(--copy)}
+#practice a{min-height:46px;flex-shrink:0;padding:10px 18px;font-size:15px}
+@media(max-width:600px){#practice:not([hidden]){display:grid;gap:12px;margin:0 0 18px;padding:15px 16px}#practice a{width:100%}}
 .tour-grid{display:grid;grid-template-columns:34% minmax(0,1fr);gap:5%;align-items:start}
 .steps{display:grid;gap:8px}.step{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px;text-align:left;border-radius:14px;width:100%;align-items:center}
 .step:hover{background:var(--band)}.step[aria-pressed="true"]{background:var(--soft)}

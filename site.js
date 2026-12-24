@@ -23,10 +23,10 @@ const tours = {
   ],
   phone: [
     ['phone','电脑 · 生成直连邀请','双方联网，电脑需有微软 Edge WebView2 运行时。关闭敏感窗口和通知，在「手机触控」点「生成直连邀请」。用相机扫码，或私发完整链接给可信的协助者。直连无需 Tailscale。'],
-    ['phone-invite','手机 · 在浏览器申请','用系统浏览器打开一次性邀请，点「申请连接」。请保留完整链接，不要刷新。直连页面由 GitHub Pages 托管，手机无需安装云桥。'],
+    ['phone-invite','手机 · 在浏览器申请','用系统浏览器打开完整邀请。核对直连地址是 https://yingji-ai.top/phone/ 再点「申请连接」。出现证书警告或 HTTP 请关闭页面。无需安装手机应用。'],
     ['phone-code','双方 · 核对六位数字','通话核对双方屏幕上的六位数字。数字不一致就取消。一致后，机主在 60 秒内选「仅观看」或「允许控制」。两者都会共享整个主屏幕。'],
-    ['phone-control','手机 · 缩放与点按','双指缩放、平移。获得控制后，轻点左击，按住再拖动。点「右击」后轻点目标。「常用键」可以切换到字母和数字。机主收回控制后仍可观看。'],
-    ['phone-landscape','手机 · 横屏查看与断开','横屏点「4K」看尺寸和 FPS。点「收起」隐藏工具，仍能看到权限和断开按钮。直连且硬件编码、浏览器解码都支持时，目标最高 4K 60 帧。手机点「断开」或电脑点「停止共享」结束。切到后台也会断开。']
+    ['phone-control','手机 · 触控板与精确点按','轻点画面左击，按住看放大镜，移动可拖动。触控板滑动移指针，双指轻点右击、滑动滚动。画面上双指缩放。「常用键 → MC 按键」可点 E、F1、F5 等。'],
+    ['phone-landscape','手机 · 横屏操作与暂停','横屏可点「触控板」切换指针模式。点「4K」看实际尺寸和 FPS。「暂停」仅停止手机输入，机主收回控制后只能观看。点「断开」结束共享，切到后台也会断开。']
   ],
   more: [
     ['pc','我的电脑','这是 Windows 远程桌面的入口。目标主机需支持远程桌面且已授权你的账户。可以在目标端选择局域网或 Tailscale 地址后复制。只在可信私网使用，密码只在 Windows 登录窗口输入。'],
@@ -45,7 +45,7 @@ function showStep(i){
   document.querySelectorAll('.step').forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
   const paired=!['phone-invite','phone-landscape'].includes(image);
   byId('enlarge').classList.toggle('portrait',['phone-invite','phone-code','phone-control'].includes(image));
-  shot.src='assets/'+image+(paired&&dark()?'-dark':'')+'.png?v=1.0.0';
+  shot.src='assets/'+image+(paired&&dark()?'-dark':'')+'.png?v=1.0.0-touch1';
   shot.alt=title+'，模拟界面';
   byId('caption').textContent=title;
   theme.setAttribute('aria-label',dark()?'切换到浅色':'切换到深色');
@@ -53,6 +53,7 @@ function showStep(i){
 }
 function showMode(mode){
   section=mode;
+  byId('practice').hidden=mode!=='phone';
   document.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(mode===el.dataset.mode)));
   const steps=byId('steps');
   steps.replaceChildren();

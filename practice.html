@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FYt8OZyr26SY6fAqas0LJO2N9AIoitccuZnPX1yC02I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0d1925" media="(prefers-color-scheme:dark)">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>云桥协助 · 手势练习</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root {
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI",sans-serif;
+  --bg:#f1f6fa; --paper:#fff; --ink:#122f44; --sub:#486479; --soft:#edf3f7;
+  --rule:#dbe6ee; --accent:#007768; --mint:#def6ee; --on:#fff; --stop:#b42944;
+  --warn:#925008; --shade:#0c263d12;
+  background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#0d1925; --paper:#152632; --ink:#f2f9ff; --sub:#b0c8db; --soft:#213846;
+    --rule:#2a4353; --accent:#62e3c8; --mint:#153f40; --on:#0a302d; --stop:#b42944;
+    --warn:#ffca84; --shade:#0002;
+  }
+}
+body { margin:0; -webkit-tap-highlight-color:transparent }
+button {
+  border:0; cursor:pointer; font:inherit; font-size:14px; font-weight:600; line-height:1.35;
+  touch-action:manipulation; min-height:44px; min-width:0; border-radius:12px;
+  display:flex; justify-content:center; align-items:center; gap:6px; padding:6px 10px;
+  color:var(--ink); background:var(--soft);
+}
+button:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+button:active { filter:brightness(.89) }
+button:disabled { opacity:.55; cursor:default }
+button[aria-pressed=true], button[aria-expanded=true], #request { background:var(--accent); color:var(--on) }
+svg { display:block }
+.ico { width:20px; height:20px; flex:none; stroke:currentColor; stroke-linecap:round;
+  stroke-linejoin:round; fill:none; stroke-width:1.8 }
+#home {
+  min-height:100vh; min-height:100dvh; display:grid; place-items:center;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+          max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% 0,#2ebca619,transparent 68%);
+}
+article {
+  width:min(100%,420px); background:var(--paper); border-radius:24px; overflow:hidden;
+  box-shadow:0 16px 60px var(--shade),0 1px 4px var(--shade);
+}
+header { position:relative; color:#fff; background:#103948; overflow:hidden }
+header>svg { width:100%; height:100%; position:absolute; inset:0 }
+.brand { display:flex; align-items:center; gap:9px; font-weight:750; letter-spacing:.5px }
+.brand svg { width:34px; height:34px; flex:none }
+header .brand { position:relative; padding:20px; height:auto }
+header .brand span { margin-left:auto; font-size:13px; font-weight:500; color:#c1eee9; letter-spacing:1px }
+header:after { content:''; display:block; padding-bottom:35% }
+#intro { padding:24px clamp(20px,6.5vw,30px) 22px }
+h1 { font-size:clamp(24px,6.5vw,28px); margin:0; line-height:1.45; letter-spacing:.3px }
+p { font-size:15px; line-height:1.75; color:var(--sub); margin:8px 0 20px; overflow-wrap:anywhere }
+#host, #check { display:flex; gap:12px; padding:14px; border-radius:14px; margin:0 0 22px; align-items:center }
+#host { background:var(--soft); font-size:14px; line-height:1.5; overflow-wrap:anywhere }
+#host svg { width:25px; height:25px; color:var(--accent) }
+#check {
+  display:block; text-align:center; font-size:clamp(30px,9.5vw,42px); line-height:1.35;
+  font-weight:720; color:var(--accent); background:var(--mint); letter-spacing:.14em;
+  padding-left:.14em; padding-right:0; font-variant-numeric:tabular-nums;
+}
+#request, #cancel { width:100%; font-size:16px; min-height:52px; letter-spacing:.8px }
+#request svg { width:19px; margin-left:3px }
+#caution { margin-top:16px; display:flex; justify-content:center; gap:6px; color:var(--sub); font-size:13px; line-height:1.6 }
+#caution svg { color:var(--accent); width:16px }
+@media(max-height:620px) {
+  header:after { padding-bottom:30% }
+  header .brand { padding:12px 16px }
+  #intro { padding:16px 19px }
+  #caution { margin-top:12px }
+  #host, #check, p { margin-bottom:15px }
+}
+@media(min-width:560px) and (max-height:610px) {
+  article { display:grid; grid-template-columns:36% minmax(0,1fr); width:min(100%,790px) }
+  header>svg { height:auto; top:auto; bottom:0 }
+  header .brand span { display:none }
+  #intro { padding:15px 22px }
+  #check { padding-block:5px }
+  #host { padding:9px }
+  #request, #cancel { min-height:46px }
+  p { font-size:14px; line-height:1.55; margin-top:4px }
+  #caution { margin-top:10px }
+}
+/* A roomy phone gets a second touch surface. Short screens use a side rail. */
+#viewer {
+  --rail:clamp(176px,21vw,196px);
+  height:100vh; height:100dvh; width:100%; background:var(--paper);
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"bar" "workspace" "dock";
+  overflow:hidden; overscroll-behavior:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#bar { grid-area:bar; display:flex; align-items:center; gap:13px; padding:7px 15px }
+#bar .brand { font-size:16px }
+#bar .brand svg { width:28px; height:28px }
+#mode { font-size:14px; color:var(--warn); display:inline-flex; align-items:center; gap:6px; font-weight:650; white-space:nowrap }
+#mode:before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor }
+#mode.live { color:var(--accent) }
+#elapsed { font:600 13px/1.2 ui-monospace,Consolas,monospace; color:var(--sub); font-variant-numeric:tabular-nums }
+#pause,#mini,#stop { min-height:44px; min-width:64px; padding-inline:10px; gap:4px }
+#stop { color:#fff; background:var(--stop) }
+#pause { margin-left:auto; color:var(--accent) }
+#pause .ico { width:16px; height:16px }
+#pause[aria-pressed=true] { color:var(--on); background:var(--accent) }
+#pause[aria-pressed=true] .pauseIcon,#pause[aria-pressed=false] .playIcon { display:none }
+#pause[hidden]+#mini { margin-left:auto }
+#mini { color:var(--accent); background:var(--mint) }
+#mini .ico { width:17px; height:17px }
+#mini[aria-expanded="false"] .ico { transform:rotate(180deg) }
+#workspace { grid-area:workspace; display:flex; flex-direction:column; min-height:0; min-width:0; overflow:hidden; background:var(--paper) }
+#screenArea {
+  flex:1; position:relative; min-width:0; min-height:0; overflow:hidden; touch-action:none;
+  background:#07141f; display:flex; align-items:center; justify-content:center; isolation:isolate;
+}
+canvas { display:block; flex:none; touch-action:none }
+#screen { translate:0 0; max-width:none; max-height:none; transform-origin:center; }
+#screenArea.right-click::after,#zoomTag,#pressTag {
+  position:absolute; z-index:3; white-space:nowrap; padding:5px 10px; border-radius:9px;
+  background:#091d2ce8; color:#e2fff6; font-size:12px; pointer-events:none; font-weight:600;
+}
+#screenArea.right-click::after { content:"下一次轻点为右击"; bottom:9px; left:50%; transform:translateX(-50%); }
+#zoomTag { right:9px; top:9px; font-variant-numeric:tabular-nums }
+#pressTag { left:9px; top:9px }
+#aim,#hit,#loupe { position:absolute; top:0; left:0; pointer-events:none; z-index:1 }
+#aim { width:28px; height:32px; overflow:visible; filter:drop-shadow(0 1px 2px #001421aa); color:#fff }
+#aim.dragging { color:#49f8c8 }
+#hit { width:34px; height:34px; border:2px solid #6dffda; background:#37e3c43d; border-radius:50%; box-shadow:0 0 0 1px #002b3edb,inset 0 0 0 1px #001d3180; opacity:0 }
+#hit.show { opacity:1; animation:tapRing .33s ease-out forwards }
+@keyframes tapRing { from {scale:.65; opacity:1} to {scale:1.35;opacity:0} }
+@media(prefers-reduced-motion:reduce){#hit.show{animation:none}}
+#loupe { z-index:2; border:2px solid #e2fff9; box-shadow:0 3px 15px #030d19ae; border-radius:15px; overflow:hidden; background:#0c1c29 }
+#lens { width:112px; height:76px }
+#loupe::after { content:''; position:absolute; top:50%; left:50%; width:9px; height:9px; transform:translate(-50%,-50%);
+  border:2px solid #4affdb; border-radius:50%; box-shadow:0 0 0 1px #001a2c,inset 0 0 0 1px #001a2c }
+#workspace.pointer #screenArea { cursor:crosshair }
+#padDeck { flex:none; align-self:center; width:min(100%,740px); padding:12px 14px 0; display:flex; flex-direction:column; gap:8px; }
+#padBody { min-height:0; flex:1; display:grid; grid-template-columns:minmax(0,1fr) 54px; overflow:hidden;
+  border-radius:18px; border:1px solid var(--rule); background:var(--soft) }
+#pad,#rail { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:default;
+  min-height:0; touch-action:none; overflow:hidden; color:var(--sub) }
+#pad { gap:6px; background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--sub) 18%,transparent) .9px,transparent 1.1px) center/13px 13px }
+#padHead { display:flex; gap:7px; align-items:center; font-weight:650; color:var(--ink); font-size:15px }
+#padHead .ico { color:var(--accent); width:22px; height:22px }
+#padNote { font-size:12px; font-weight:500; letter-spacing:.1px }
+#padTouch { position:absolute; width:36px; height:36px; left:0; top:0; border-radius:100%; background:#22c6a232; border:1px solid var(--accent); pointer-events:none }
+#pad.tracking #padHead, #pad.tracking #padNote { opacity:.38 }
+#rail { background:var(--mint); border-left:1px solid var(--rule); color:var(--accent); font-size:12px; font-weight:650; gap:8px; justify-content:space-evenly }
+#rail .ico { width:17px; height:17px }
+#rail.tracking { color:var(--on); background:var(--accent) }
+#padActions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+#padActions button { padding:4px 1px; font-size:13px }
+#padActions .ico { width:17px; height:17px }
+#padDeck.short #padActions { display:none }
+#dock {
+  grid-area:dock; width:min(100%,740px); justify-self:center; min-height:0; max-height:50vh; max-height:50dvh; overflow:auto;
+  display:flex; flex-direction:column; gap:8px; padding:8px 14px 12px; overscroll-behavior:contain;
+}
+#dock>* { flex:none }
+#details { display:flex; gap:5px; align-items:center }
+#stats { flex:1; min-width:0; font-size:12px; line-height:1.55; font-variant-numeric:tabular-nums; color:var(--sub) }
+#stats b { font-size:14px; color:var(--ink); display:block; white-space:nowrap }
+#stats span { white-space:nowrap }
+#stats i { font-style:normal; padding:0 4px }
+#details button { padding:4px 8px; min-width:44px; font-size:13px; color:var(--accent); gap:4px }
+#details button:not([aria-pressed=true]) { background:var(--soft) }
+#details button[aria-pressed=true] { color:var(--on) }
+#details .ico { width:17px;height:17px }
+#notice { position:absolute; z-index:5; left:50%; bottom:8px; transform:translateX(-50%); width:max-content; max-width:94%;
+  border-radius:10px; padding:7px 12px; color:#f1fffb; background:#0a2132eb; font-size:13px; text-align:center; line-height:1.55; pointer-events:none }
+#hint { font-size:13px; color:var(--sub); text-align:center; line-height:1.55 }
+.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+.grid button { padding:4px 0; border-radius:10px }
+#quality { background:var(--soft); padding:3px; gap:3px; border-radius:14px }
+#quality button:not([aria-pressed=true]) { background:none; color:var(--sub) }
+#tools { display:grid; gap:7px; min-height:0 }
+#tools svg { width:18px; height:18px }
+#tools button { font-size:13px }
+#viewer.keying #details, #viewer.keying #quality, #viewer.keying #hint,
+#viewer.keying #actions>button:not(#keyboard) { display:none }
+#viewer.keying #tools { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:44px minmax(0,1fr); flex:1 1 auto }
+#viewer.keying #actions { grid-column:4; grid-row:1; display:flex }
+#viewer.keying #keyboard { width:100%; padding-inline:2px; background:var(--mint); color:var(--accent) }
+@media(max-width:365px) { #viewer.keying #keyboard .ico {display:none} }
+#commonPage,#keyPage,#mcPage { grid-row:1; padding:4px 1px }
+#commonPage { grid-column:1 }
+#keyPage { grid-column:2 }
+#mcPage { grid-column:3 }
+#letters, #keys, #mcKeys { min-height:0; overflow:auto; overscroll-behavior:contain; align-content:start; grid-column:1/-1; gap:4px; scrollbar-width:thin }
+#keys,#mcKeys { grid-template-columns:repeat(5,minmax(0,1fr)) }
+#letters { grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); max-height:284px }
+#mcKeys button,#keys button,#letters button { min-width:44px; min-height:44px; background:var(--soft); border:1px solid var(--rule); font-size:15px; font-weight:550 }
+#mcKeys button { flex-direction:column; gap:1px; min-height:55px; color:var(--accent) }
+#mcKeys small { color:var(--sub); font-size:12px; font-weight:500 }
+#keys .navKey { font-size:13px; color:var(--sub) }
+#keys button[data-vk="13"] { color:var(--accent); background:var(--mint) }
+#viewer.compact {
+  grid-template-areas:"bar" "workspace"; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);
+}
+#viewer.compact #bar { gap:10px; padding:4px 12px; border:0 }
+#viewer.compact #dock { display:none }
+@media(max-width:520px) {
+  #bar .brand { font-size:0; gap:0 }
+  #bar,#viewer.compact #bar { gap:8px; padding-inline:10px }
+  #mode { font-size:13px }
+  #pause,#mini,#stop { min-width:55px; padding-inline:7px; font-size:13px }
+  #elapsed { font-size:12px }
+}
+@media(max-width:365px) {
+  #bar,#viewer.compact #bar { gap:6px }
+  #bar .brand,#mini .ico,#pause .ico { display:none }
+  #dock,#padDeck { padding-inline:9px }
+  #tools button { gap:3px }
+  #hint,#notice { font-size:12px }
+  #details button { gap:2px; padding-inline:6px }
+  #details .ico,#tools svg { width:15px; height:15px }
+  #stats b { font-size:13px }
+  #padNote { letter-spacing:0; font-size:11.5px }
+}
+@media(max-width:345px) {
+  #details .ico { display:none }
+}
+@media(max-height:630px) {
+  #dock { gap:5px; padding-block:5px }
+  #bar { padding-block:5px }
+  #padDeck { padding-top:6px }
+}
+@media(orientation:landscape) and (max-height:610px) {
+  #viewer:not(.compact) { grid-template-areas:"workspace bar" "workspace dock";
+    grid-template-columns:minmax(0,1fr) var(--rail); grid-template-rows:auto minmax(0,1fr) }
+  #viewer:not(.compact) #bar { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; padding:5px 7px 6px }
+  #viewer:not(.compact) #bar .brand,#viewer:not(.compact) #mini .ico { display:none }
+  #viewer:not(.compact) #pause .ico { display:none }
+  #viewer:not(.compact) #mode,#viewer:not(.compact) #elapsed { grid-column:span 3 }
+  #viewer:not(.compact) #mode { min-height:20px; font-size:12px; gap:4px }
+  #viewer:not(.compact) #elapsed { font-size:11px; text-align:right }
+  #viewer:not(.compact) #bar button { grid-column:span 2; min-width:44px; margin:0; padding-inline:2px; font-size:13px }
+  #viewer:not(.compact) #pause[hidden]~button { grid-column:span 3 }
+  #viewer.keying #keyboard .ico { display:none }
+  #dock { max-height:none; padding:5px 7px; gap:6px; width:100% }
+  #details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
+  #details button { padding:4px 0; font-size:13px; background:var(--soft); gap:3px }
+  #details button svg { display:none }
+  #details.view,#details.single { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #details.single.view { grid-template-columns:minmax(0,1fr) }
+  #stats { grid-column:1/-1; text-align:center; line-height:1.4 }
+  #quality, #actions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px }
+  #quality { padding:2px; gap:1px }
+  #tools button { gap:3px }
+  #tools svg { width:16px; height:16px }
+  #hint { text-align:left; font-size:12px; padding:0 3px }
+  #viewer.keying { --rail:clamp(266px,37vw,372px) }
+  #viewer.keying #dock { padding-top:0 }
+}
+@media(orientation:landscape) and (max-height:450px) {
+  #hint { display:none }
+  #dock { padding-block:4px; gap:4px }
+  #notice { font-size:12px }
+}
+@media(orientation:landscape) and (max-height:386px) {
+  #viewer:not(.keying) { --rail:202px }
+  #quality { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #stats { line-height:1.25 }
+  #viewer:not(.compact) #bar { padding-block:2px }
+}
+@media(orientation:landscape) and (max-height:349px) {
+  #stats b { font-size:12px }
+  #stats { font-size:11px; line-height:1.18 }
+  #bar,#dock { padding-block:2px }
+}
+@media(min-width:768px) and (min-height:611px) {
+  #bar { padding-inline:22px }
+  #dock { width:min(100%,1000px); padding:12px 20px; gap:10px 20px }
+  #viewer:not(.keying):not(.compact) #dock { display:grid; grid-template-columns:minmax(340px,1.2fr) minmax(290px,1fr); align-items:center }
+  #tools,#hint { grid-column:1/-1 }
+  #tools button { font-size:14px }
+  #quality,#details { min-height:52px }
+  #letters { grid-template-columns:repeat(10,minmax(0,1fr)) }
+}
+
+#quality {grid-template-columns:repeat(5,minmax(0,1fr))}
+#quality button {position:relative;font-size:13px}
+#quality button.done:after {content:"";width:5px;height:5px;background:currentColor;position:absolute;bottom:5px;left:calc(50% - 2.5px);border-radius:50%}
+#quality button.done:not([aria-pressed=true]){color:var(--accent)}
+#taskStatus {font-size:12px}
+#taskStatus.done {color:var(--accent);font-weight:650}
+#elapsed {white-space:nowrap}
+#viewer #bar #stop {background:var(--soft);color:var(--ink)}
+#viewer #bar #mode.live {color:var(--accent)}
+#screenArea {background:#081e2d}
+#viewer {max-width:1512px;margin:auto}
+#viewer:not(.compact) {--rail:clamp(176px,21vw,196px)}
+@media(orientation:landscape) and (max-height:610px){
+  #viewer:not(.compact):not(.keying) {--rail:248px}
+  #quality {padding:2px;gap:1px}
+  #quality button {font-size:12px}
+  #viewer.keying {--rail:clamp(266px,37vw,372px)}
+}
+@media(orientation:landscape) and (max-height:349px) {
+  #viewer:not(.compact):not(.keying) {--rail:244px}
+}
+@media(max-width:365px) {
+  #stats span { font-size:11px }
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="logoBg" x2=".8" y2="1"><stop stop-color="#21b698"/><stop offset="1" stop-color="#076070"/></linearGradient>
+<symbol id="logo" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="30" fill="url(#logoBg)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+<path d="M25 65C30 44 51 35 85 39M74 24l17 16-17 15" stroke="#fff"/>
+<path d="M103 63C98 84 77 93 43 89M54 104 37 88l17-15" stroke="#8ffad4"/>
+</g>
+</symbol>
+<symbol id="padIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 15h20m-10 0v5m-3-8 2.8-5 2.8 5-2.8-1z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5m-14-11h7m-3.5-3.5v7"/></symbol>
+<symbol id="fitIcon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 5v6q1 7 9 11 8-4 9-11V5zM8 12l3 3 5-6"/></symbol>
+</defs>
+</svg>
+<main id="home">
+<article>
+<header>
+<svg viewBox="0 0 420 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1=".5" x2=".5" y2="1">
+<stop stop-color="#103948"/><stop offset=".32" stop-color="#16586b"/><stop offset=".7" stop-color="#5ab7b2"/><stop offset="1" stop-color="#e2d69d"/>
+</linearGradient>
+<linearGradient id="water" x1=".5" x2=".5" y2="1">
+<stop stop-color="#329295"/><stop offset="1" stop-color="#123b50"/>
+</linearGradient>
+<linearGradient id="lcd" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3797ad"/><stop offset="1" stop-color="#124365"/></linearGradient>
+<linearGradient id="trim" x1="0" y1="1" x2=".7" y2="0"><stop stop-color="#3c8a98"/><stop offset=".68" stop-color="#c3f1ec"/><stop offset="1" stop-color="#edfef3"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffedb4"/><stop offset=".6" stop-color="#ffc68a" stop-opacity=".48"/><stop offset="1" stop-color="#ffe5a0" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h420v220H0z"/>
+<circle cx="203" cy="130" r="92" fill="url(#glow)"/><circle fill="#fff5c9" cx="203" cy="132" r="30"/>
+<path fill="#c6f1e7" opacity=".58" d="M7 84h25l6-5h12l5 5h13v2H7zm314-18h28l3-4h14l6 5h25v2h-76zM144 96h18l4-3h13l3 3h15v1h-53z"/>
+<path fill="#e6fffb" d="m255 43 1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4zM34 110h2v2h-2zm160-57h2v2h-2zm112 4h2v2h-2zm83 40h2v2h-2zm-238-21h2v2h-2z"/>
+<path fill="#69a4a8" d="M0 127l64-30 55 41 41-17 37 22 44-21 19 7 78-31 82 16v74H0z"/>
+<path fill="#306c80" d="M0 109l73 35 37-16 61 21 45-14 30 6 134-36 40 8v66H0z"/>
+<path fill="#184d64" d="M0 127l44 21 35-9 95 22 55-11 46 7 109-26 36 5v44H0z"/>
+<path fill="#0e364c" d="M0 148l94 18 57 7 85-8 34-7 23-1 127-12v37H0z"/>
+<path fill="url(#water)" d="M0 173h420v47H0z"/>
+<g fill="none" stroke="#beffef" stroke-width="1.4" opacity=".5"><path d="M172 176h58m-29 3h48m-70 4h48m-31 5h18m-39 6h52m-41 8h20M6 190h47m325-11h28m-392 4h17m341 17h33"/></g>
+<ellipse cx="301" cy="191" rx="86" ry="10" fill="#0b354e" opacity=".65"/>
+<ellipse cx="114" cy="193" rx="49" ry="8" fill="#0b354e" opacity=".65"/>
+<path fill="url(#trim)" d="M293 156h21l2 24 21 6-2 3h-67v-3l22-6z"/>
+<path fill="#18465a" d="M292 171h23l-1-9h-21z"/>
+<g transform="translate(236 85) skewY(-5)">
+<rect width="136" height="94" rx="6" fill="#082536"/>
+<rect x="-4" y="-2" width="136" height="93" rx="5" fill="url(#trim)"/>
+<rect x="-1" y="1" width="130" height="80" rx="3" fill="#0a2438"/>
+<path fill="url(#lcd)" d="M3 5h122v72H3z"/>
+<path fill="#f7ffe2" d="M87 16a12 12 0 1 0 16 15 12 12 0 0 1-16-15z"/>
+<path fill="#74d0c5" d="M3 62 46 39l24 10 43-12 12 3v37H3z"/>
+<path fill="#206d83" d="M3 59 32 48l36 10 25-12 32 10v21H3z"/>
+<path fill="#123549" d="m3 65 33-9 32 9 26-6 31 6v12H3z"/>
+<circle cx="65" cy="86" r="1.7" fill="#21787a"/>
+</g>
+<g transform="translate(79 69) skewY(5)">
+<rect width="64" height="119" rx="11" fill="#092a3e"/>
+<rect x="4" y="-2" width="64" height="119" rx="11" fill="url(#trim)"/>
+<rect x="7" y="1" width="58" height="113" rx="9" fill="#09283b"/>
+<rect x="10" y="4" width="52" height="107" rx="7" fill="#5bc4bf"/>
+<circle cx="32" cy="43" r="13" fill="#fff8ca"/>
+<path fill="#356e88" d="m10 54 17-10 15 11 20-8v53H10z"/>
+<path fill="#134860" d="m10 57 29 12 23-7v37H10z"/>
+<path fill="#0b3046" d="m10 73 31 10 21-7v28a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z"/>
+<rect x="24" y="3" width="24" height="5" rx="2.5" fill="#09283b"/>
+<path stroke="#dafdf9" stroke-linecap="round" stroke-width="2" d="M26 106h20"/>
+</g>
+<path d="M149 120Q188 82 231 113" fill="none" stroke="#effff4" stroke-dasharray="3 5" stroke-linecap="round" stroke-width="2"/>
+<g stroke="#098b82" stroke-width="2" fill="#c4ffef"><circle cx="147" cy="122" r="5"/><circle cx="233" cy="114" r="5"/></g>
+<path fill="url(#logoBg)" stroke="#dbfff4" stroke-width="2" d="m190 79-18 7v13q0 16 18 25 18-9 18-25V86z"/>
+<path d="m181 100 7 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>云桥协助<span>手 势 练 习</span></div>
+</header>
+<div id="intro"><h1 id="title">先试试手机手势</h1><p id="info">用一块模拟桌面，练习点按、右击、拖动、滚动和 MC 按键。可以随时重来。</p><button id="request">开始练习<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><div id="caution"><svg class="ico" aria-hidden="true"><use href="#shield"/></svg>仅在本机运行，不连接电脑，无需邀请码</div></div></article></main>
+<main id="viewer" hidden>
+<div id="bar">
+<div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>云桥协助</div>
+<span id="mode" role="status">练习中</span><span id="elapsed" aria-label="已完成项目">0 / 5</span>
+<button id="pause" hidden aria-pressed="false" aria-label="暂停手机操作"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+<path class="pauseIcon" d="M8 5v14M16 5v14" stroke-width="3.5"/><path class="playIcon" d="m6 4 13 8-13 8Z" fill="currentColor"/></svg><span>暂停</span></button>
+<button id="mini" aria-expanded="true" aria-controls="dock" aria-label="收起工具栏"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16m-14 5 6 6 6-6"/></svg><span>收起</span></button>
+<button id="stop">结束</button>
+</div>
+<div id="workspace">
+<div id="screenArea">
+<canvas id="screen" width="1" height="1" role="img" aria-label="本地模拟画面"></canvas>
+<svg id="aim" viewBox="0 0 28 32" aria-hidden="true" hidden><path d="M2 2L23 18l-10 1 6 10-5 2-6-11-6 7Z" fill="currentColor" stroke="#071c2a" stroke-width="2" stroke-linejoin="round"/><path fill="#0c927c" d="m5 8 10 8-6 1-4 4z"/></svg>
+<div id="hit" aria-hidden="true"></div>
+<div id="loupe" hidden aria-hidden="true"><canvas id="lens" width="224" height="152"></canvas></div>
+<div id="zoomTag" hidden aria-hidden="true"></div>
+<div id="pressTag" hidden role="status"></div>
+<div id="notice" hidden role="status"></div>
+</div>
+<section id="padDeck" hidden aria-label="独立触控板">
+<div id="padBody">
+<div id="pad" aria-label="滑动移动鼠标，轻点左击，按住再移动可拖动。双指轻点右击，上下滑动滚动">
+<div id="padHead"><svg class="ico" aria-hidden="true"><use href="#padIcon"/></svg>触控板</div>
+<div id="padNote">滑动移指针 · 轻点左击</div>
+<span id="padTouch" hidden></span>
+</div>
+<div id="rail" aria-label="滑动滚动，轻点上半区向上、下半区向下滚动">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+<span>滚动</span>
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</div>
+</div>
+<div id="padActions">
+<button id="precise" aria-pressed="false" aria-label="慢速微调"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/><circle cx="12" cy="12" r="1" /></svg>微调</button>
+<button id="double" aria-label="双击指针位置"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="7"/><path d="M5 11h14M12 3v8M8 7h1m-1 2h1"/></svg>双击</button>
+<button id="recenter" aria-label="指针回到画面中心"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><path d="m9 8 7 5-4 1-3 3Z"/></svg>归中</button>
+</div>
+</section>
+</div>
+<div id="dock">
+<div id="details">
+<div id="stats"><b>模拟桌面</b><span id="taskStatus" role="status">仅本地练习</span></div>
+<button id="trackMode" aria-pressed="false" aria-label="画面触控板模式" hidden><svg class="ico" aria-hidden="true"><use href="#padIcon"/></svg><span>触控板</span></button>
+<button id="fit"><svg class="ico" aria-hidden="true"><use href="#magnify"/></svg><span>放大</span></button>
+<button id="full" hidden><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span>全屏</span></button>
+</div>
+<div class="grid" id="quality" role="group" aria-label="练习项目"><button aria-pressed="false">圆靶</button><button aria-pressed="false">文件夹</button><button aria-pressed="false">方块</button><button aria-pressed="false">列表</button><button aria-pressed="false">背包</button></div>
+<div id="tools" hidden>
+<div id="actions" class="grid">
+<button id="right" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M5 11h14M12 2v9"/><path d="M12 2q7 0 7 9h-7z" fill="currentColor"/></svg>右击</button>
+<button id="up"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7M5 4h14M12 8v12"/></svg>上滚</button>
+<button id="down"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7M5 20h14M12 16V4"/></svg>下滚</button>
+<button id="keyboard" aria-label="常用键" aria-expanded="false" aria-controls="keys letters mcKeys"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M8 15h8"/></svg><span id="keyLabel">常用键</span></button>
+</div>
+<button id="commonPage" aria-controls="keys" aria-pressed="true" hidden>常用键</button>
+<button id="keyPage" aria-controls="letters" aria-pressed="false" hidden>字母数字</button>
+<button id="mcPage" aria-controls="mcKeys" aria-pressed="false" hidden>MC 按键</button>
+<div class="grid" id="mcKeys" aria-label="MC 默认键位，点按仅发送一个键" hidden>
+<button data-vk="27">Esc<small>菜单</small></button><button data-vk="69">E<small>背包</small></button><button data-vk="116">F5<small>视角</small></button><button data-vk="112">F1<small>界面</small></button><button data-vk="114">F3<small>调试</small></button>
+<button data-vk="32">空格<small>跳跃</small></button><button data-vk="70">F<small>副手</small></button><button data-vk="76">L<small>进度</small></button><button data-vk="84">T<small>聊天</small></button><button data-vk="13">回车<small>确认</small></button>
+</div>
+<div class="grid" id="letters" aria-label="字母和数字" hidden></div>
+<div class="grid" id="keys" hidden>
+<button data-vk="27">Esc</button><button data-vk="9">Tab</button><button data-vk="32">空格</button><button data-vk="8">退格</button><button data-vk="13">回车</button>
+<button data-vk="37" aria-label="向左">←</button><button data-vk="38" aria-label="向上">↑</button><button data-vk="40" aria-label="向下">↓</button><button data-vk="39" aria-label="向右">→</button><button data-vk="46">删除</button>
+<button class="navKey" data-vk="36">Home</button><button class="navKey" data-vk="35">End</button><button class="navKey" data-vk="33">PgUp</button><button class="navKey" data-vk="34">PgDn</button><button class="navKey" data-vk="116">F5</button>
+</div>
+</div>
+<div id="hint" role="status"></div>
+</div>
+</main>
+<script>(() => {
+'use strict';
+const el = id => document.getElementById(id);
+const canvas = el('screen'), area = el('screenArea'), viewer = el('viewer');
+const ctx = canvas.getContext('2d', {alpha:false, desynchronized:true});
+
+let state='ready',control=false,paused=false,lastTap=false,noticeTimer,inputTimer,commands=[],right=false,cursor=[32768,32768];
+let zoom=1, offsetX=0, offsetY=0, baseW=0, baseH=0, single=null, pinch=null;
+const contacts=new Map(), permitted=()=>state==='live' && control && !document.hidden, canInput=()=>permitted()&&!paused;
+function notice(text) {
+  if (state === 'ended') return;
+  if (state === 'joining') {
+    el('info').textContent = text;
+    return;
+  }
+  clearTimeout(noticeTimer);
+  el('notice').textContent = text;
+  el('notice').hidden = !text;
+  if (text) noticeTimer = setTimeout(() => { el('notice').hidden = true; }, 4600);
+}
+const work = el('workspace'), deck = el('padDeck'), pad = el('pad'), rail = el('rail');
+const aim = el('aim'), lens = el('lens'), lensCtx = lens.getContext('2d',{alpha:false});
+let track = false, precise = false, pointerVisible = false, keysOpen = false;
+let holdTimer = 0, lensPaint = 0, hitTimer = 0, zoomTimer = 0, lensAt = null;
+let fineX = 32768, fineY = 32768;
+const clip = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+const axis = v => Math.round(65535 * clip(v,0,1));
+function hint() {
+  el('hint').textContent = right ? '轻点画面或触控板右击一次，再点「右击」可取消。'
+    : paused ? '手机操作已暂停，仍可双指缩放或平移画面。'
+    : !control ? '双指缩放或平移，横屏查看更清楚。'
+    : track ? '滑动移指针，轻点左击，按住再滑动可拖动。'
+    : !deck.hidden ? '按住可拖动 · 双指在画面上缩放，在触控板上滚动'
+    : '轻点画面左击，按住再拖动。双指缩放或平移。';
+}
+function setRight(on) {
+  right = !!(on && canInput());
+  area.classList.toggle('right-click',right);
+  el('right').setAttribute('aria-pressed',String(right));
+  if(right) notice('');
+  hint();
+}
+const keyPages=[['commonPage','keys'],['keyPage','letters'],['mcPage','mcKeys']];
+function chooseKeys(page) {
+  for (const id of ['keys','letters','mcKeys']) {
+    el(id).hidden=!keysOpen || page!==id;
+    if(!el(id).hidden)el(id).scrollTop=0;
+  }
+  for(const [id,target] of keyPages) {
+    el(id).hidden=!keysOpen;
+    el(id).setAttribute('aria-pressed',String(page===target));
+  }
+  el('dock').scrollTop=0;
+}
+function setKeys(on) {
+  keysOpen=!!(on && canInput());
+  viewer.classList.toggle('keying',keysOpen);
+  chooseKeys('keys');
+  el('keyboard').setAttribute('aria-expanded',String(keysOpen));
+  el('keyLabel').textContent=keysOpen?'收起':'常用键';
+  el('keyboard').setAttribute('aria-label',keysOpen?'收起键盘':'常用键');
+}
+function updateTools() {
+  const active=control && !paused;
+  el('mode').textContent = active ? '练习中' : paused ? '已暂停' : '仅观看';
+  el('mode').classList.toggle('live',active);
+  el('pause').hidden = !control;
+  el('pause').setAttribute('aria-pressed',String(paused));
+  el('pause').setAttribute('aria-label',paused?'恢复手机操作':'暂停手机操作');
+  el('pause').querySelector('span').textContent=paused?'恢复':'暂停';
+  el('tools').hidden = !active;
+  el('trackMode').hidden = !active || (!deck.hidden && !track);
+  el('trackMode').setAttribute('aria-pressed',String(track));
+  el('details').classList.toggle('view',el('trackMode').hidden);
+  work.classList.toggle('pointer',track);
+  el('precise').setAttribute('aria-pressed',String(precise));
+  el('padNote').textContent=precise?'慢速微调 · 轻点左击 · 双指轻点右击':'滑动移指针 · 轻点左击 · 双指轻点右击';
+  hint();
+}
+function resetTools() {
+  cancelGesture();
+  setKeys(false);
+  track = precise = pointerVisible = lastTap = false;
+  setRight(false);
+  aim.setAttribute('hidden','');
+  el('hit').classList.remove('show');
+  clearTimeout(hitTimer);
+  clearTimeout(zoomTimer);
+  el('zoomTag').hidden=true;
+  deck.hidden=true;
+  updateTools();
+}
+// A second finger on Pause or Stop should work even during a drag. Browsers
+// do not normally emit a click for the secondary touch of a multi-touch gesture.
+for(const button of [el('pause'),el('stop')]){
+  button.addEventListener('touchstart',e=>{
+    if(state!=='live' || !contacts.size || e.touches.length<2 || !e.cancelable)return;
+    e.preventDefault();
+    if(button===el('stop') || canInput())button.click();
+  },{passive:false});
+}
+el('pause').addEventListener('click',()=>{
+  if (!permitted()) return;
+  paused=!paused;
+  if(paused) {
+    const releasing=single?.dragging || commands.some(p=>p[0]===2 || p[0]===3 || p[0]===7);
+    clearTimeout(inputTimer);
+    inputTimer=null;
+    commands=releasing?[[7]]:[];
+    cancelGesture(false);
+    resetTools();
+    if(commands.length)flush();
+  } else {
+    cancelGesture();
+    updateTools();
+  }
+  fit();
+  notice(paused?'手机操作已暂停，点恢复继续练习。':'练习已恢复。');
+});
+
+function pointer(kind, value, [x,y] = cursor) {
+  return [kind,x & 255,x >> 8,y & 255,y >> 8,value & 255,(value >> 8) & 255];
+}
+function locate(e, clamp = false) {
+  const r = canvas.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  if (!clamp && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) return null;
+  return [axis((e.clientX-r.left)/r.width),axis((e.clientY-r.top)/r.height)];
+}
+function atPoint([x,y]) {
+  return [area.clientWidth/2 + offsetX + (x/65535-.5)*baseW*zoom,
+    area.clientHeight/2 + offsetY + (y/65535-.5)*baseH*zoom];
+}
+function setCursor(pos, visible=false) {
+  if (!pos) return;
+  fineX = pos[0]; fineY = pos[1];
+  cursor = [Math.round(fineX),Math.round(fineY)];
+  pointerVisible=visible;
+  drawPointer();
+}
+function drawPointer() {
+  if (!pointerVisible || !canInput() || !baseW || !baseH) { aim.setAttribute('hidden',''); return; }
+  const [x,y]=atPoint(cursor);
+  aim.toggleAttribute('hidden',x<0 || y<0 || x>area.clientWidth || y>area.clientHeight);
+  // Mirror the local cursor at the edges so that even the last pixel stays visible.
+  aim.style.transform='translate('+x+'px,'+y+'px) scale('+
+    (x>area.clientWidth-26?-1:1)+','+(y>area.clientHeight-31?-1:1)+') translate(-2px,-2px)';
+}
+function keepPointerInView() {
+  const [x,y]=atPoint(cursor), w=area.clientWidth, h=area.clientHeight;
+  const m=22, dx=clip(x,m,w-m)-x,dy=clip(y,m,h-m)-y;
+  if (dx || dy) transform(zoom,offsetX+dx,offsetY+dy);
+  else drawPointer();
+}
+function viewCenter() {
+  return [axis(.5-offsetX/(baseW*zoom)),axis(.5-offsetY/(baseH*zoom))];
+}
+function flash(pos) {
+  const [x,y]=atPoint(pos), hit=el('hit');
+  hit.style.left=(x-17)+'px';hit.style.top=(y-17)+'px';
+  hit.classList.remove('show');
+  void hit.offsetWidth;
+  hit.classList.add('show');
+  clearTimeout(hitTimer);
+  hitTimer=setTimeout(()=>hit.classList.remove('show'),345);
+}
+function paintLens() {
+  lensPaint=0;
+  if (!lensAt || !canInput() || !baseW || !baseH || !single) return;
+  const [x,y]=atPoint(lensAt), gap=24, w=area.clientWidth, h=area.clientHeight;
+  const left=clip(x-58,4,w-120);
+  const top=y>104?y-80-gap:y+80+gap<h?y+gap:clip(y-40,4,h-84);
+  // If neither vertical side fits, move away from the finger horizontally.
+  const side=top<y+gap && top+80>y-gap;
+  el('loupe').style.transform='translate('+(side?(x>w/2?4:w-120):left)+'px,'+top+'px)';
+  const sizeX=112*canvas.width/(baseW*zoom*3), sizeY=76*canvas.height/(baseH*zoom*3);
+  lensCtx.fillStyle='#0c1c29';
+  lensCtx.fillRect(0,0,224,152);
+  lensCtx.drawImage(canvas,lensAt[0]*canvas.width/65535-sizeX/2,
+    lensAt[1]*canvas.height/65535-sizeY/2,sizeX,sizeY,0,0,224,152);
+  el('loupe').hidden=false;
+}
+function queueLens(pos) {
+  lensAt=pos;
+  if (!lensPaint) lensPaint=requestAnimationFrame(paintLens);
+}
+function hideLens() {
+  clearTimeout(holdTimer);
+  if (lensPaint) cancelAnimationFrame(lensPaint);
+  lensPaint=0;
+  if(lensAt)lensCtx.clearRect(0,0,lens.width,lens.height);
+  lensAt=null;
+  el('loupe').hidden=true;
+  el('pressTag').hidden=true;
+}
+function zoomBadge() {
+  const tag=el('zoomTag');
+  tag.textContent=Math.round(zoom*100)+'%';
+  tag.hidden=false;
+  clearTimeout(zoomTimer);
+  zoomTimer=setTimeout(()=>{tag.hidden=true;},1100);
+}
+const bound = (value, max) => clip(value,-max,max);
+function transform(z,dx,dy) {
+  zoom=clip(z,1,8);
+  const width=baseW*zoom, height=baseH*zoom;
+  offsetX=bound(dx,Math.max(0,(width-area.clientWidth)/2));
+  offsetY=bound(dy,Math.max(0,(height-area.clientHeight)/2));
+  if (canvas.style.width !== width+'px') canvas.style.width=width+'px';
+  if (canvas.style.height !== height+'px') canvas.style.height=height+'px';
+  canvas.style.transform='translate('+offsetX+'px,'+offsetY+'px)';
+  const label=zoom>1?'适应':'放大';
+  if (el('fit').querySelector('span').textContent!==label) {
+    el('fit').querySelector('span').textContent=label;
+    el('fit').querySelector('use').setAttribute('href',zoom>1?'#fitIcon':'#magnify');
+  }
+  drawPointer();
+}
+function fit() {
+  if (state !== 'live' || !work.clientWidth || !work.clientHeight) return;
+  cancelGesture();
+  const w=work.clientWidth,h=work.clientHeight;
+  // The separate pad only uses space beyond the fully fitted image.
+  const room=Math.floor(h-w*canvas.height/canvas.width);
+  const padHeight=canInput() && (!keysOpen || w<h) && !viewer.classList.contains('compact') && w<=h*1.32 && room>=102
+    ? Math.min(330, Math.floor(room*.94),Math.round(h*.49)):0;
+  deck.hidden=!padHeight;
+  deck.classList.toggle('short',padHeight<162);
+  deck.style.height=padHeight+'px';
+  if (padHeight<162) precise=false;
+  updateTools();
+  const scale=Math.min(area.clientWidth/canvas.width,area.clientHeight/canvas.height);
+  const oldX=baseW?offsetX/baseW:0, oldY=baseH?offsetY/baseH:0;
+  baseW=canvas.width*scale;
+  baseH=canvas.height*scale;
+  transform(zoom,oldX*baseW,oldY*baseH);
+  if (track || (keysOpen && (lastTap || pointerVisible))) keepPointerInView();
+}
+if (window.ResizeObserver) new ResizeObserver(fit).observe(work);
+window.addEventListener('resize',fit);
+window.visualViewport?.addEventListener('resize',fit);
+el('mini').addEventListener('click', () => {
+  if (state!=='live') return;
+  cancelGesture();
+  setRight(false);
+  setKeys(false);
+  const compact=viewer.classList.toggle('compact');
+  el('mini').setAttribute('aria-expanded',String(!compact));
+  el('mini').setAttribute('aria-label',compact?'展开工具栏':'收起工具栏');
+  el('mini').querySelector('span').textContent=compact?'展开':'收起';
+  fit();
+});
+el('fit').addEventListener('click', () => {
+  if (state!=='live') return;
+  cancelGesture();
+  if(zoom>1)transform(1,0,0);
+  else {
+    const pos=pointerVisible && control ? cursor : [32768,32768];
+    transform(2,(.5-pos[0]/65535)*baseW*2,(.5-pos[1]/65535)*baseH*2);
+  }
+  zoomBadge();
+});
+if (viewer.requestFullscreen && document.fullscreenEnabled) {
+  el('full').hidden = false;
+  el('full').addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await viewer.requestFullscreen();
+    } catch (_) { notice('当前浏览器无法切换全屏，试试横屏查看。'); }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const full = Boolean(document.fullscreenElement);
+    el('full').querySelector('span').textContent = full ? '退出' : '全屏';
+    el('full').querySelector('use').setAttribute('href',full ? '#shrink' : '#expand');
+    fit();
+  });
+} else el('details').classList.add('single');
+
+// Input surfaces share one gesture owner. A second finger cancels the pending
+// click. Cancelled contacts never become clicks when one finger is lifted.
+function releaseDrag() {
+  const dragging=single?.dragging;
+  single=null;
+  hideLens();
+  aim.classList.remove('dragging');
+  if (dragging) {
+    commands=[];
+    enqueue([7]);
+  }
+}
+function clearTouch() {
+  pad.classList.remove('tracking');
+  rail.classList.remove('tracking');
+  el('padTouch').hidden=true;
+  aim.classList.remove('dragging');
+  hideLens();
+}
+function cancelGesture(release=true) {
+  if (release) releaseDrag();
+  else single=null;
+  pinch=null;
+  clearTouch();
+  const saved=[...contacts];
+  contacts.clear();
+  for (const [id,c] of saved) {
+    if (c.surface.hasPointerCapture(id)) c.surface.releasePointerCapture(id);
+  }
+}
+function pair() {
+  const [a,b]=contacts.values();
+  const rect=area.getBoundingClientRect();
+  return {distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),
+    x:(a.x+b.x-rect.left-rect.right)/2, y:(a.y+b.y-rect.top-rect.bottom)/2};
+}
+function padFeedback(e) {
+  const rect=pad.getBoundingClientRect();
+  const mark=el('padTouch');
+  mark.style.transform='translate('+(e.clientX-rect.left-18)+'px,'+(e.clientY-rect.top-18)+'px)';
+  mark.hidden=false;
+  pad.classList.add('tracking');
+}
+function scrollByMotion(gesture,dy) {
+  if (!canInput()) return;
+  gesture.wheel+=dy;
+  const ticks=clip(Math.trunc(gesture.wheel/22),-5,5);
+  if (!ticks) return;
+  gesture.wheel%=22;
+  enqueue(pointer(4,ticks*120));
+}
+function clickAt(pos,button,twice=false) {
+  if(!canInput() || !pos) return;
+  const down=pointer(2,button,pos), up=pointer(3,button,pos);
+  lastTap=true;
+  flash(pos);
+  if (twice) enqueue(down,up,down,up);
+  else enqueue(down,up);
+}
+function positionPointer() {
+  // Keep subpixel precision when a finger is lifted and placed down again.
+  const [x,y]=atPoint(cursor);
+  if(x<0 || y<0 || x>area.clientWidth || y>area.clientHeight) setCursor(viewCenter(),true);
+  pointerVisible=true;
+  drawPointer();
+}
+function relativeMove(s,e) {
+  const dx=e.clientX-s.prevX,dy=e.clientY-s.prevY;
+  if (!dx && !dy) return;
+  // Small movements are precise. A quick flick crosses a large desktop.
+  const dt=clip(e.timeStamp-s.prevTime,6,64);
+  const speed=Math.min(1,Math.hypot(dx,dy)/dt/1.25);
+  const gain=precise ? .12+.12*speed : .46+1.9*speed*speed;
+  fineX=clip(fineX+65535*gain*dx/(baseW*zoom),0,65535);
+  fineY=clip(fineY+65535*gain*dy/(baseH*zoom),0,65535);
+  cursor=[Math.round(fineX),Math.round(fineY)];
+  keepPointerInView();
+}
+function startContact(e) {
+  const surface=e.currentTarget;
+  if(state!=='live' || (e.button!==0 && e.button!==2) || !baseW || !baseH) return;
+  if(surface!==area && (!canInput() || deck.hidden)) return;
+  e.preventDefault();
+  surface.setPointerCapture(e.pointerId);
+  contacts.set(e.pointerId,{surface,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY});
+  if(contacts.size>1) {
+    const first=single;
+    releaseDrag();
+    clearTouch();
+    setRight(false);
+    pinch=null;
+    if(contacts.size===2 && first && [...contacts.values()].every(c=>c.surface===surface)) {
+      if(surface===area) pinch={...pair(),zoom,offsetX,offsetY};
+      else if(surface===pad && canInput() && !first.dragging) {
+        const tap=!!first.pos && first.button===1 && !first.moved && e.timeStamp-first.start<=165;
+        pinch={wheel:0,scroll:true,tap,start:first.start,travel:0};
+      }
+    }
+    return;
+  }
+  const relative=surface===pad || (surface===area && track);
+  const wheel=surface===rail;
+  if(relative || wheel) positionPointer();
+  if(surface===pad) padFeedback(e);
+  if(wheel) rail.classList.add('tracking');
+  const pos=relative?cursor:surface===area?locate(e):null;
+  const s=single={
+    surface,relative,wheel:0,moved:false,dragging:false,dragReady:false,
+    x:e.clientX,y:e.clientY,prevX:e.clientX,prevY:e.clientY,
+    start:e.timeStamp,prevTime:e.timeStamp,offsetX,offsetY,
+    pos:canInput() && e.isPrimary ? pos:null,button:right || e.button===2?2:1
+  };
+  if(right) setRight(false);
+  if(!s.pos) return;
+  if(!relative){pointerVisible=false;drawPointer()}
+  if(e.pointerType==='mouse') return;
+  holdTimer=setTimeout(()=>{
+    if(single!==s || s.moved || !canInput())return;
+    if(!s.relative)queueLens(s.pos);
+    holdTimer=setTimeout(()=>{
+      if(single!==s || s.moved || !canInput())return;
+      s.dragReady=true;
+      el('pressTag').textContent='移动即可拖动';
+      el('pressTag').hidden=false;
+    },115);
+  },135);
+}
+function moveContact(e) {
+  const c=contacts.get(e.pointerId);
+  if(!c) return;
+  c.x=e.clientX;c.y=e.clientY;
+  if(pinch && contacts.size===2) {
+    if(pinch.scroll) {
+      if(Math.hypot(c.x-c.startX,c.y-c.startY)>6)pinch.tap=false;
+      const [a,b]=contacts.values(), ay=a.y-a.startY, by=b.y-b.startY;
+      // Only count the distance BOTH fingers have travelled in one direction.
+      // Ignore a pinch and the transient lead of one pointer in a move event.
+      if(ay*by>0) {
+        const travel=Math.sign(ay)*Math.min(Math.abs(ay),Math.abs(by));
+        scrollByMotion(pinch,travel-pinch.travel);
+        pinch.travel=travel;
+      }
+    }else {
+      const now=pair();
+      const z=clip(pinch.zoom*now.distance/pinch.distance,1,8);
+      transform(z,now.x-(pinch.x-pinch.offsetX)*z/pinch.zoom,now.y-(pinch.y-pinch.offsetY)*z/pinch.zoom);
+      zoomBadge();
+    }
+    return;
+  }
+  const s=single;
+  if(!s) {
+    if(pinch?.tap && Math.hypot(c.x-c.startX,c.y-c.startY)>6)pinch.tap=false;
+    return;
+  }
+  const dx=e.clientX-s.x,dy=e.clientY-s.y;
+  if(s.surface===rail) {
+    if(!s.moved && Math.hypot(dx,dy)<6)return;
+    s.moved=true;
+    scrollByMotion(s,e.clientY-s.prevY);
+    s.prevY=e.clientY;
+    return;
+  }
+  const distance=Math.hypot(dx,dy);
+  if(!s.moved && distance<(s.relative?4:7)) return;
+  const first=!s.moved;
+  if(first) {
+    s.moved=true;
+    clearTimeout(holdTimer);
+    s.dragging=!!s.pos && canInput() && (e.pointerType==='mouse' && !s.relative || s.dragReady || e.timeStamp-s.start>=250);
+    if(!s.dragging) hideLens();
+    else {
+      aim.classList.add('dragging');
+      el('pressTag').textContent='拖动中';
+      el('pressTag').hidden=false;
+    }
+  }
+  if(s.relative && s.pos && canInput()) {
+    relativeMove(s,e);
+    s.prevX=e.clientX;s.prevY=e.clientY;s.prevTime=e.timeStamp;
+  }else if(s.dragging && canInput()) {
+    setCursor(locate(e,true));
+    if(e.pointerType!=='mouse') queueLens(cursor);
+  }else{
+    if(zoom>1)transform(zoom,s.offsetX+dx,s.offsetY+dy);
+    return;
+  }
+  if(first && s.dragging) enqueue(pointer(2,s.button,s.pos),pointer(1,0));
+  else enqueue(pointer(1,0));
+}
+function endContact(e) {
+  const c=contacts.get(e.pointerId);
+  if(!c)return;
+  contacts.delete(e.pointerId);
+  if(pinch?.scroll) {
+    if(Math.hypot(e.clientX-c.startX,e.clientY-c.startY)>6)pinch.tap=false;
+    if(contacts.size===0) {
+      const tap=pinch.tap && e.timeStamp-pinch.start<=275;
+      pinch=null;
+      clearTouch();
+      if(tap)clickAt(cursor,2);
+    }
+    return;
+  }
+  const s=single;
+  single=pinch=null;
+  clearTouch();
+  if(s?.surface===rail && !s.moved && Math.hypot(e.clientX-s.x,e.clientY-s.y)<6) {
+    const r=rail.getBoundingClientRect();
+    enqueue(pointer(4,s.y<r.top+r.height/2?120:-120));
+    return;
+  }
+  if(!s?.pos || !canInput())return;
+  if(s.dragging) {
+    if(s.relative) relativeMove(s,e);
+    else setCursor(locate(e,true));
+    enqueue(pointer(3,s.button));
+  }else if(!s.moved && Math.hypot(e.clientX-s.x,e.clientY-s.y)<(s.relative?4:7)) {
+    if(!s.relative && !locate(e))return;
+    if(!s.relative)setCursor(s.pos);
+    clickAt(cursor,s.button);
+  }
+}
+for(const surface of [area,pad,rail]) {
+  surface.addEventListener('contextmenu',e=>e.preventDefault());
+  // Consume native flicks on these pointer-driven surfaces. Otherwise Chromium
+  // may swallow the next toolbar tap as the end of a momentum scroll.
+  surface.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+  surface.addEventListener('pointerdown',startContact);
+  surface.addEventListener('pointermove',moveContact);
+  surface.addEventListener('pointerup',endContact);
+  for(const type of ['pointercancel','lostpointercapture']) {
+    surface.addEventListener(type,e=>{if(contacts.has(e.pointerId))cancelGesture()});
+  }
+  surface.addEventListener('wheel',e=>{
+    if(!canInput() || !e.deltaY || contacts.size)return;
+    const pos=surface===area && !track?locate(e):cursor;
+    if(!pos)return;
+    e.preventDefault();
+    if(pos!==cursor)setCursor(pos);
+    enqueue(pointer(4,e.deltaY>0?-120:120));
+  },{passive:false});
+}
+el('trackMode').addEventListener('click',()=>{
+  if(!canInput())return;
+  cancelGesture();
+  setRight(false);
+  track=!track;
+  if(track)positionPointer();
+  else {pointerVisible=false;drawPointer()}
+  updateTools();
+  notice(track?'滑动画面移动指针，轻点左击，按住再滑动可拖动。':'已恢复直接点按。');
+});
+el('precise').addEventListener('click',()=>{
+  if(!canInput() || deck.hidden)return;
+  cancelGesture();
+  precise=!precise;
+  updateTools();
+  positionPointer();
+});
+el('double').addEventListener('click',()=>{
+  if(!canInput() || deck.hidden || contacts.size)return;
+  setRight(false);
+  positionPointer();
+  clickAt(cursor,1,true);
+});
+el('recenter').addEventListener('click',()=>{
+  if(!canInput() || deck.hidden || contacts.size)return;
+  setRight(false);
+  setCursor(viewCenter(),true);
+  enqueue(pointer(1,0));
+});
+el('right').addEventListener('click',()=>{
+  if(!canInput() || contacts.size)return;
+  setRight(!right);
+});
+el('up').addEventListener('click',()=>{if(!contacts.size)enqueue(pointer(4,120))});
+el('down').addEventListener('click',()=>{if(!contacts.size)enqueue(pointer(4,-120))});
+el('keyboard').addEventListener('click',()=>{
+  if(!canInput())return;
+  cancelGesture();
+  setRight(false);
+  setKeys(!keysOpen);
+  fit();
+});
+// Explicit, individual on-screen key taps only. Do not intercept keystrokes
+// elsewhere on the phone or request clipboard, keyboard or password access.
+for (const key of '1234567890QWERTYUIOPASDFGHJKLZXCVBNM') {
+  const b = document.createElement('button');
+  b.dataset.vk = key.charCodeAt(0);
+  b.textContent = key;
+  el('letters').append(b);
+}
+for(const [id,page] of keyPages) {
+  el(id).addEventListener('click',()=>{
+    if(!canInput() || !keysOpen)return;
+    chooseKeys(page);
+    fit();
+  });
+}
+for (const button of document.querySelectorAll('#keys button,#letters button,#mcKeys button')) {
+  const vk = Number(button.dataset.vk);
+  button.addEventListener('click', () => {
+    if(keysOpen && !contacts.size && !button.parentElement.hidden) enqueue([5,vk],[6,vk]);
+  });
+}
+
+
+// A local drawing surface, independent of the connection and permission code.
+// The real touch recognizer calls this sink. There is no transport or storage.
+const tasks=[
+  ['点一下圆靶','轻点右边的圆靶。','也可滑动触控板，再轻点。','已点中圆靶'],
+  ['右击文件夹','点「右击」，再点文件夹。','也可在触控板双指轻点。','右键操作成功'],
+  ['拖动小方块','按住方块，看到提示后','把它拖入虚线框再松手。','方块已归位'],
+  ['滚到第 3 项','点两次「下滚」，或在','触控板上用双指向上滑。','已经滚到第 3 项'],
+  ['打开模拟背包','点「常用键 → MC 按键」，','再点 E 试试。','模拟背包已打开']
+];
+const done=new Set(),tabs=[...el('quality').querySelectorAll('button')];
+const palette=window.matchMedia('(prefers-color-scheme: dark)');
+const W=1280,H=720, g=ctx;
+let task=0, completed=false, held=null, cube=[805,366], step=1, cue='', cueTimer;
+function path(fill,points) {
+  g.beginPath();
+  for(const [x,y] of points)g.lineTo(x,y);
+  g.closePath();g.fillStyle=fill;g.fill();
+}
+function box(x,y,w,h,r,color,stroke='',line=1) {
+  r=Math.min(r,w/2,h/2);
+  g.beginPath();g.moveTo(x+r,y);
+  g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);
+  g.closePath();
+  if(color){g.fillStyle=color;g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=line;g.stroke()}
+}
+function circle(x,y,r,fill){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill();
+}
+function label(text,x,y,size,fill,weight=600,align='left'){
+  g.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei UI",sans-serif';
+  g.textAlign=align;g.textBaseline='middle';g.fillStyle=fill;g.fillText(text,x,y);
+}
+function gradient(y1,y2,colors){
+  const a=g.createLinearGradient(0,y1,0,y2);
+  colors.forEach((color,i)=>a.addColorStop(i/(colors.length-1),color));
+  return a;
+}
+function tick(x,y,scale,color) {
+  g.save();g.translate(x,y);g.scale(scale,scale);
+  g.beginPath();g.moveTo(-20,1);g.lineTo(-5,15);g.lineTo(21,-14);
+  g.lineWidth=8;g.lineCap=g.lineJoin='round';g.strokeStyle=color;g.stroke();g.restore();
+}
+function landscape(dark){
+  g.fillStyle=gradient(0,720,dark?['#0b2840','#146173','#62ada1']:['#67bec5','#c9eedf','#ffe8b0']);
+  g.fillRect(0,0,W,H);
+  circle(1125,118,134,dark?'#93ffdd0c':'#fff6cb3d');
+  circle(1125,118,105,dark?'#aaf9e412':'#fff7d957');
+  circle(1125,118,76,dark?'#d4ffed':'#fff7d2');
+  if(dark)for(let i=0;i<46;i++)circle(30+(i*163)%1230,18+i*i*7%317,i%3+1,'#e1ffff94');
+  path(dark?'#195063':'#60acb1',[[0,205],[199,354],[837,256],[1102,385],[1232,305],[1280,326],[1280,720],[0,720]]);
+  path(dark?'#133d51':'#307d83',[[0,344],[246,505],[609,408],[896,497],[1173,491],[1280,386],[1280,720],[0,720]]);
+  g.fillStyle=gradient(560,720,dark?['#126166','#0a3447']:['#68c5bc','#15758a']);
+  g.fillRect(0,560,W,160);
+  for(let i=0;i<17;i++){g.fillStyle='#ffe7bf82';g.fillRect(1030+42*Math.sin(i*8),569+i*8,87+Math.cos(4*i)*67,3)}
+  const pine=(x,y,h)=>{
+    const c=dark?'#08233a':'#124f5c';
+    for(let i=0;i<4;i++)path(c,[[x,y-h*(1-.135*i)],[x-h*(.075+i*.041),y-h*(.69-.2*i)],[x+h*(.075+i*.041),y-h*(.69-.2*i)]]);
+    box(x-h*.023,y-h*.18,h*.046,h*.18,0,c);
+  };
+  for(const a of [[26,664,320],[82,670,210],[133,705,289],[1197,684,235],[1251,667,320]])pine(...a);
+  path(dark?'#08233a':'#124f5c',[[0,612],[286,695],[365,720],[0,720]]);
+  path(dark?'#08233a':'#124f5c',[[1048,720],[1280,621],[1280,720]]);
+}
+function pack(x,y){
+  box(x-41,y-93,82,64,22,null,'#165c67',14);
+  box(x-86,y-69,172,165,48,'#125867');
+  box(x-80,y-75,160,147,42,gradient(y-75,y+72,['#3fd2b0','#098577']));
+  box(x-28,y-46,56,17,6,'#f6ffcd');
+  box(x-59,y-1,118,62,19,'#106073');
+  box(x-58,y-3,116,45,14,'#ffe1a3');box(x-13,y+23,26,26,6,'#ce792c');
+}
+function paint() {
+  if(state!=='live')return;
+  const dark=palette.matches, bg=dark?'#112b3c':'#fcfffe',surface=dark?'#1a3c4c':'#eaf5f4';
+  const ink=dark?'#f2fffb':'#122f44',muted=dark?'#b8d4de':'#496677',green=dark?'#62ead0':'#00776a';
+  landscape(dark);
+  g.save();g.shadowColor='#06203655';g.shadowBlur=65;g.shadowOffsetY=20;
+  box(110,90,1060,537,42,bg);g.restore();
+  for(let i=0;i<3;i++)circle(165+i*33,144,10,['#f08478','#f1c472','#34ba9e'][i]);
+  label('云桥  /  手势练习',275,146,32,muted);
+  for(let i=0;i<5;i++)box(827+i*60,138,46,13,6,done.has(i)?green:i===task?'#e9ae4d':surface);
+  box(150,192,980,2,1,dark?'#2b4a58':'#deecec');
+  label('0'+(task+1)+'   /   05',171,256,32,green,700);
+  label(completed?tasks[task][3]:tasks[task][0],165,338,56,ink,750);
+  label(completed?(done.size===5?'五项手势全部完成。':'点右边的按钮，继续练习。'):tasks[task][1],168,427,34,muted,500);
+  label(completed?'也可以切换练习项目。':tasks[task][2],168,483,34,muted,500);
+  label(cue||(paused?'已暂停，点「恢复」继续':'本地模拟 · 未连接电脑'),168,566,30,cue?'#cd773b':green,650);
+  const x=912,y=365;
+  box(699,228,425,353,28,surface);
+  if(completed){
+    circle(x,335,69,'#0b907b');tick(x,335,1.7,'#ecfff5');
+    box(756,431,312,102,24,'#00776a');
+    label(done.size===5?'再练一轮':'下一项  →',x,482,39,'#fff',650,'center');
+  }else if(task===0){
+    for(const [r,c] of [[113,'#18b49830'],[91,'#22ad93'],[63,'#fffce7'],[42,'#00776a'],[15,'#95ffe1']])circle(x,y+6,r,c);
+    label('轻点',x,531,30,muted,600,'center');
+  }else if(task===1){
+    box(x-110,291,108,107,23,'#cb8132');
+    box(x-110,314,220,146,18,'#db8d38');
+    box(x-92,331,184,90,12,'#fff');
+    box(x-114,348,228,120,16,gradient(348,468,['#ffdd83','#f1b344']));
+    label('练习文件夹',x,531,30,muted,600,'center');
+  }else if(task===2){
+    g.setLineDash([13,10]);box(952,298,142,142,21,null,green,5);g.setLineDash([]);
+    label('→',914,366,43,green,700,'center');
+    box(cube[0]-65,cube[1]-65,130,130,23,gradient(cube[1]-60,cube[1]+65,['#35bfa4','#077c70']));
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++)circle(cube[0]+(j-.5)*23,cube[1]+(i-1)*21,5,'#d6fff5');
+    label(held?.drag?'移到虚线框松开':'按住再移动',x,531,30,muted,600,'center');
+  }else if(task===3){
+    for(let i=1;i<=3;i++) {
+      const h=245+(i-1)*115,active=i===step;
+      box(731,h,361,91,21,active?'#00776a':bg);
+      circle(775,h+45,12,active?'#ffdd83':muted);
+      label('第 '+i+' 项',823,h+46,34,active?'#fff':muted,550);
+    }
+  }else{pack(x,y);label('E   /   背包',x,531,30,muted,600,'center')}
+  if(lensAt)queueLens(lensAt);
+}
+function feedback(message) {
+  clearTimeout(cueTimer);cue=message;
+  if(cue)cueTimer=setTimeout(()=>{cue='';paint()},1700);
+  paint();
+}
+function status(){
+  el('elapsed').textContent=done.size+' / 5';
+  el('taskStatus').textContent=completed?'本项已完成':tasks[task][0];
+  el('taskStatus').classList.toggle('done',completed);
+  el('screen').setAttribute('aria-label',completed?tasks[task][3]+'，轻点下一项':tasks[task].slice(0,3).join('。'));
+  tabs.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(i===task));
+    b.classList.toggle('done',done.has(i));
+    b.setAttribute('aria-label',b.textContent+(done.has(i)?'，已完成':''));
+  });
+}
+function solve(){
+  completed=true;done.add(task);held=null;notice('');
+  clearTimeout(cueTimer);cue='';
+  status();setKeys(false);setRight(false);
+  if(track){track=false;pointerVisible=false;updateTools()}
+  if(zoom>1)transform(1,0,0);
+  fit();paint();
+}
+function openTask(i){
+  if(paused || state!=='live')return;
+  cancelGesture();setRight(false);setKeys(false);
+  task=i;completed=false;step=1;cube=[805,366];held=null;
+  lastTap=precise=track=pointerVisible=false;
+  setCursor([32768,32768]);notice('');status();fit();transform(1,0,0);feedback('');
+}
+function nextTask(){
+  if(done.size===5){done.clear();openTask(0);return}
+  for(let k=1;k<=5;k++){const next=(task+k)%5;if(!done.has(next)){openTask(next);return}}
+}
+function flush(){commands.length=0;held=null;cube=[805,366];paint()}
+function enqueue(...packets){
+  for(const p of packets){
+    if(p[0]===7){flush();continue}
+    if(!canInput())return;
+    const x=(p[1]+(p[2]<<8))*W/65535,y=(p[3]+(p[4]<<8))*H/65535;
+    const value=(p[5]|p[6]<<8)<<16>>16;
+    if(p[0]===2){
+      const drag=!completed && task===2 && value===1 && Math.abs(x-cube[0])<71 && Math.abs(y-cube[1])<71;
+      held={x,y,drag,button:value};
+      if(drag)paint();
+    }
+    if(p[0]===1 && held?.drag){
+      cube=[clip(805+x-held.x,761,1060),clip(366+y-held.y,294,496)];
+      paint();
+    }
+    if(p[0]===3 && held){
+      const from=held;held=null;
+      if(value!==from.button)continue;
+      if(completed){
+        if(value===1 && x>=742 && y>=420 && x<=1085 && y<=544)nextTask();
+        continue;
+      }
+      if(task===0){
+        if(value===1 && Math.hypot(x-912,y-371)<=119)solve();else feedback('再试一次，瞄准绿色圆靶');
+      }else if(task===1){
+        if(value===2 && Math.abs(x-912)<132 && y>274 && y<490)solve();
+        else feedback(value===2?'请瞄准文件夹':'试试右击');
+      }else if(task===2){
+        if(from.drag && Math.hypot(805+x-from.x-1023,366+y-from.y-369)<75)solve();
+        else {cube=[805,366];feedback('按住小方块，再横向拖动')}
+      }else if(task===3)feedback('试试「下滚」');
+      else feedback('轻点「常用键」打开键盘');
+    }
+    if(!completed && p[0]===4){
+      if(task===3){
+        step=clip(step-Math.round(value/120),1,3);
+        if(step===3)solve();else feedback(step===2?'再向下滚一次':'向下滚动');
+      }else feedback(value<0?'已下滚':'已上滚');
+    }
+    if(!completed && p[0]===6){
+      if(task===4 && p[1]===69)solve();
+      else feedback(task===4?'请点 E 键':'模拟按键已收到');
+    }
+  }
+}
+for(const [i,b] of tabs.entries())b.addEventListener('click',()=>openTask(i));
+el('request').addEventListener('click',()=>{
+  state='live';control=true;paused=false;
+  done.clear();el('home').hidden=true;viewer.hidden=false;
+  canvas.width=W;canvas.height=H;
+  openTask(0);
+});
+el('pause').addEventListener('click',()=>{
+  held=null;cube=[805,366];feedback('');
+  tabs.forEach(b=>b.disabled=paused);
+});
+el('stop').addEventListener('click',()=>{
+  if(viewer.classList.contains('compact'))el('mini').click();
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  state='ended';control=paused=false;resetTools();
+  clearTimeout(noticeTimer);clearTimeout(cueTimer);
+  tabs.forEach(b=>b.disabled=false);
+  viewer.hidden=true;el('home').hidden=false;
+  el('title').textContent='已完成 '+done.size+' / 5 项';
+  el('info').textContent='练习已结束。所有手势都在本页完成，没有操作真实电脑。';
+  el('request').textContent='再练一次';
+});
+function clearHeld(){
+  if(state!=='live')return;
+  cancelGesture();setRight(false);held=null;cube=[805,366];paint();
+}
+window.addEventListener('blur',clearHeld);
+document.addEventListener('visibilitychange',clearHeld);
+palette.addEventListener?.('change',paint);
+
+
+})();</script>
+</body>
+</html>
