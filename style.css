@@ -98,3 +98,12 @@ summary:hover,details[open] summary{color:var(--teal)}details p{max-width:960px;
 @media(max-width:520px){.nav{gap:10px}nav .git{display:none}.section-head h2{font-size:22px}.section-head{flex-wrap:wrap}.platform{font-size:12px}.platform b{margin:0 1px}.actions{gap:10px}}
 @media(max-width:370px){.modes{gap:4px}.modes button{min-height:44px}nav a{display:none}.actions a{font-size:14px;padding:0 12px;gap:7px}.release{font-size:12px}.step .detail{grid-column:1/-1}.section-head a{font-size:12px}.section-head h2{font-size:20px}.caption{font-size:11px;gap:5px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:520px){
+ .modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;font-size:clamp(12px,3.45vw,15px)}
+ .modes button{padding-inline:0;min-height:44px;white-space:nowrap}
+}
+@media(max-width:330px){
+ .modes{font-size:12px;margin-inline:-4px}
+}
+@media(min-width:761px){.demo{position:sticky;top:100px}}

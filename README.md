@@ -5,36 +5,49 @@
 
 **邀请好友加入你的 Java 版单人世界，或在机主同意后，用手机或电脑帮忙操作桌面。**
 
-Windows 10 / 11 x64　·　v0.6.0 免费测试版　·　MC-林一格 出品
+Windows 10 / 11 x64　·　v1.0.0 免费版　·　MC-林一格 出品
 
-<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Setup.exe"><img alt="下载安装版" src="./assets/setup.svg" width="182"></a>
-<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao.exe"><img alt="下载免安装版" src="./assets/portable.svg" width="182"></a>
+<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao-Setup.exe"><img alt="下载安装版" src="./assets/setup.svg" width="182"></a>
+<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao.exe"><img alt="下载免安装版" src="./assets/portable.svg" width="182"></a>
 
-[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](./GUIDE.md)　·　[版本说明](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.6.0)　·　[常见问题](https://yaohanbo1-hue.github.io/YunQiao/#faq)
+[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](./GUIDE.md)　·　[版本说明](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v1.0.0)　·　[常见问题](https://yaohanbo1-hue.github.io/YunQiao/#faq)
 
 <img src="./assets/islands.png" width="540" alt="云桥插画，山间吊桥连接树岛与小屋">
 </div>
 
 ## 下载与安装
 
-电脑请用 **v0.6.0**，每台选一种即可，需要 .NET Framework 4.8 或更高版本。手机用系统浏览器，无需下载 EXE。
+电脑请用 **v1.0.0**，每台选一种即可，需要 .NET Framework 4.8 或更高版本。手机用系统浏览器，无需下载 EXE。
 
 | 文件 | 大小 | 适合的场景 |
 | --- | ---: | --- |
-| [安装版 YunQiao-Setup.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Setup.exe) | 14.36 MiB | 经常使用，添加开始菜单入口，仅当前 Windows 用户安装 |
-| [免安装版 YunQiao.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao.exe) | 14.27 MiB | 想先试一次，下载后直接打开 |
-| [便携包 YunQiao-Portable-0.6.0.zip](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Portable-0.6.0.zip) | 5.94 MiB | 附离线说明，完整解压后打开 YunQiao.exe |
+| [安装版 YunQiao-Setup.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao-Setup.exe) | 14.42 MiB | 经常使用，添加开始菜单入口，仅当前 Windows 用户安装 |
+| [免安装版 YunQiao.exe](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao.exe) | 14.32 MiB | 想先试一次，下载后直接打开 |
+| [便携包 YunQiao-Portable-1.0.0.zip](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao-Portable-1.0.0.zip) | 5.96 MiB | 附离线说明，完整解压后打开 YunQiao.exe |
 
-先退出旧版。已安装旧版时，在 Windows「已安装的应用」中卸载旧版再安装。免安装版放进新文件夹即可。GitHub 自动生成的 **Source code** 压缩包只有本仓库内容，运行软件请选上面的文件。
+退出旧版后运行安装包。识别到完整的原版安装时点「确认升级」，保留快捷方式与本机偏好。若安装信息异常或文件被改动，请先备份个人文件并按提示处理。便携版解压到新目录。GitHub 自动生成的 **Source code** 归档只有本仓库中的网站和文档，运行软件请选上面的文件。
 
 > [!IMPORTANT]
-> 当前版本未进行代码签名。请检查下载来源，按[校验步骤](./GUIDE.md#下载与安装)比对 [SHA256.txt](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/SHA256.txt)。遇到安全警告时保留系统防护，无法确认来源或校验不一致时不要运行。
+> 当前版本未进行代码签名。请检查下载来源，按[校验步骤](./GUIDE.md#下载与安装)比对 [SHA256.txt](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/SHA256.txt)。遇到安全警告时保留系统防护，无法确认来源或校验不一致时不要运行。
+
+## 第一次打开
+
+先到「连接中心」。好友私发的 MC 或电脑协助邀请都能粘贴到同一个输入框，云桥会遮住内容并显示邀请类型。点「下一步」确认用途，仍需双方分别确认连接。手机链接请用手机浏览器打开。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/center-dark.png">
+  <img src="./assets/center.png" alt="云桥协助连接中心，模拟截图" width="920">
+</picture>
+
+- **录屏前**　按 Ctrl + 逗号，勾选「生成手机邀请时先遮住二维码」。二维码、核对数字、路径、IP 和真实桌面都不要入镜。
+- **找实例**　选中常用整合包后按 Ctrl + D，下次从「已收藏」里选。想在联机前核对，点「模组工具」导出清单，好友可以离线导入对比。
+- **连接不顺利**　点「检查本机」查看网络、WebView2、主屏尺寸和视频组件状态。复制结果不含网络地址、用户名、邀请或实例路径。
 
 ## 用手机查看和操作电脑
 
 1. 机主在「手机触控」点 **生成直连邀请**。手机相机扫码，或将完整链接私发给可信的协助者。两端需要联网，电脑需已安装 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。直连无需 Tailscale。
 2. 手机系统浏览器点 **申请连接**，双方通话核对 6 位数字。机主选择「仅观看」或「允许控制」。免费，授权后不限时。每次都需机主在场确认。
-3. 双指缩放、平移。获得控制后轻点左击，按住再拖动。「常用键 → 切换到字母和数字」可逐个发送 A–Z、0–9 按键，输入由电脑决定，不同步剪贴板。手机点「断开」或机主点「停止共享」即可结束。手机浏览器离开前台也会断开。
+3. 双指缩放、平移。获得控制后轻点左击，按住再拖动。「常用键 → 切换到字母和数字」可逐个发送 A–Z、0–9 按键，输入由电脑决定，不同步剪贴板。点击「收起」可腾出更多显示空间，权限、时长与断开按钮仍会保留。手机点「断开」或机主点「停止共享」即可结束。手机浏览器离开前台也会断开。
 
 手机可点「4K」并查看实际尺寸、格式和 FPS。直连时，电脑支持 H.264 硬件编码且浏览器支持相应 WebCodecs 解码，动态画面目标最高 4K 60 帧。手机的「H.264」表示视频格式，是否硬解取决于设备和浏览器。不兼容时回退 JPEG。
 
@@ -42,17 +55,18 @@ Windows 10 / 11 x64　·　v0.6.0 免费测试版　·　MC-林一格 出品
 
 ## 电脑怎样开启 4K 低延迟协助？
 
-**电脑远程协助免费，授权后不限时。** 两端升级到 v0.6.0，重新邀请并由机主授权。查看方点工具栏「4K」，在局域网直连或异地直连时，云桥会自动尝试 H.264 硬件加速。「仅观看」也可使用。
+**电脑远程协助免费，授权后不限时。** 两端升级到 v1.0.0，重新邀请并由机主授权。查看方点工具栏「4K」，在局域网直连或异地直连时，云桥会自动尝试 H.264 硬件加速。「仅观看」也可使用。
 
 - **看状态**　左上角的「H.264 硬解」表示已启用硬件解码，旁边显示实际接收分辨率和 FPS。动态画面目标最高为 **3840 × 2160、每秒 60 帧**。1080p 主屏不会放大到 4K。静止时会减少重复传输。
 - **看小字**　点「原大」按 1:1 像素查看，用滚动条或按住中键平移，点「适应」返回全图。
+- **查看统计**　工具栏点「统计」可查看当前线路、接收码率、共享时长和近期显示帧率。码率的单位为 Mbps，不能用来判断操作延迟。
 - **遇到卡顿**　实际帧率和延迟取决于显卡、驱动、屏幕和网络。经公共中继、使用旧版、主屏旋转或尺寸超限、硬件不兼容时使用 JPEG。可改用「清晰」「均衡」或「流畅」。
 
 [查看 4K 设置与限制](./GUIDE.md#查看小字和切换画质) · [小字对比图](./assets/text-compare.png)
 
 ## 我和好友怎么联机？
 
-**只玩游戏，打开「更多连接」里的 MC 连接就够了。** 不需要开启远程控制、不用注册云桥账号，也不用另装 Tailscale。双方需要自己准备 Minecraft Java 版和可以进行多人游戏的账号。
+**只玩游戏，打开「MC 连接」就够了。** 不需要开启远程控制、不用注册云桥账号，也不用另装 Tailscale。双方需要自己准备 Minecraft Java 版和可以进行多人游戏的账号。
 
 | 房主 | 加入的好友 |
 | --- | --- |
@@ -73,6 +87,7 @@ Windows 10 / 11 x64　·　v0.6.0 免费测试版　·　MC-林一格 出品
 以下均为模拟截图，图中端口、路径、核对码仅用于演示。
 
 ![搜索游戏实例](./assets/library.png)
+![模组工具，导出本机清单或导入对比](./assets/tools.png)
 ![模组差异核对](./assets/review-dark.png)
 ![远程协助](./assets/remote.png)
 
@@ -101,7 +116,7 @@ Windows 10 / 11 x64　·　v0.6.0 免费测试版　·　MC-林一格 出品
 - **连接范围**　当前 MC 邀请供一位好友使用。房主仍要保持游戏开启。局域网内的其他人可能通过游戏原有的入口加入。请备份存档，先在新建世界测试。
 - **网络与隐私**　手机通过 PeerJS Cloud 配对，使用 WebRTC 直连，无 TURN 中继。电脑之间的 MC 和远程协助异地配对使用 [iroh 公共中继](https://docs.iroh.computer/iroh-services/relays/public)，连接后尝试直连。公共中继用于开发测试和个人业余使用，会限速且不保证始终可用。好友和中继可能看到 IP 地址。无需把远程桌面端口映射到公网。
 - **模组兼容性**　双方交换版本、加载器及模组元数据与指纹，不自动传送或安装模组。检查不能保证所有配置兼容。
-- **验证范围**　已完成本地回环、模拟画面与输入、中继路径和界面测试。同机 WebView2 主机与 Edge 模拟手机视口（844 × 390）直连，4K 合成画面约 59 FPS。两台真实电脑异地进入世界、4K 实际帧率与延迟、长期远控和真机手机操作仍待验证。本版未做独立安全审计。
+- **验证范围**　同一台电脑上完成过 Java 模拟世界发现、公网配对、双端授权与断开、合成画面和输入、升级与回滚测试。电脑和模拟手机端的 4K 合成画面测试均接近 60 帧/秒。两台真实电脑异地进入世界、4K 实际帧率与延迟、长期远控和手机真机操作仍待验证。本版未做独立安全审计。
 
 ## 反馈与许可
 
@@ -109,6 +124,6 @@ Windows 10 / 11 x64　·　v0.6.0 免费测试版　·　MC-林一格 出品
 
 发布者 **MC-林一格**　联系邮箱 [hamburgerJimmy@outlook.com](mailto:hamburgerJimmy@outlook.com)。请用打码的简短描述反馈，不要附带完整日志、邀请码或私人信息。
 
-本仓库用于分发免费测试版、维护网站和使用文档。程序内可从「使用帮助 → 开源许可」查看第三方许可。
+本仓库用于分发免费版、维护网站和使用文档。程序内可从「使用帮助 → 第三方许可」查看第三方许可。
 
 云桥协助为独立工具，非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，与二者无关联。

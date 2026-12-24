@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>云桥协助下载与教程 · 好友联机、手机触控和远程协助 | MC-林一格</title>
-<meta name="description" content="下载云桥协助 Windows 免费测试版，跟着图文教程邀请好友加入 Minecraft Java 版单人世界、核对模组，或用手机扫码直连电脑，核对授权后免费协助。直连时可尝试硬件加速，目标最高 4K 60 帧。">
+<meta name="description" content="下载云桥协助 Windows 免费版，跟着图文教程邀请好友加入 Minecraft Java 版单人世界、核对模组，或用手机扫码直连电脑，核对授权后免费协助。直连时可尝试硬件加速，目标最高 4K 60 帧。">
 <link rel="canonical" href="https://yaohanbo1-hue.github.io/YunQiao/">
 <meta property="og:title" content="云桥协助 · 邀请好友加入你的单人世界">
-<meta property="og:description" content="Windows 免费测试版 · MC 联机、手机扫码直连与不限时远程协助。直连目标最高 4K 60 帧。">
+<meta property="og:description" content="Windows 免费版 · MC 联机、手机扫码直连与不限时远程协助。直连目标最高 4K 60 帧。">
 <meta property="og:image" content="https://yaohanbo1-hue.github.io/YunQiao/assets/mc.png">
 <meta property="og:url" content="https://yaohanbo1-hue.github.io/YunQiao/">
 <link rel="icon" href="assets/app.ico">
-<link rel="stylesheet" href="style.css?v=0.6.0">
+<link rel="stylesheet" href="style.css?v=1.0.0">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('yunqiao-theme')||'light'}catch(e){}</script>
-<script defer src="site.js?v=0.6.0"></script>
+<script defer src="site.js?v=1.0.0"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -36,12 +36,12 @@
 <main id="main">
 <section class="hero"><div class="wrap intro">
 <div class="pitch">
-<div class="release"><span></span> v0.6.0 免费测试版 <i></i> MC-林一格 出品</div>
+<div class="release"><span></span> v1.0.0 免费版 <i></i> MC-林一格 出品</div>
 <h1>邀请好友加入<br><em>你的单人世界</em></h1>
-<p>私发一次性邀请，核对模组，和异地好友一起玩。需要帮忙调配置？电脑和手机都能在机主授权后远程协助，免费不限时。手机扫码直连无需 Tailscale，支持的设备目标最高 4K 60 帧。</p>
+<p>先选好游戏实例，离线核对整合包，再把一次性邀请私发给好友。需要帮忙调配置时，电脑或手机也能在机主同意后远程协助，免费不限时。</p>
 <div class="actions">
-<a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Setup.exe"><svg><use href="#win"/></svg>下载安装版</a>
-<a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao.exe"><svg><use href="#down"/></svg>免安装版</a>
+<a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao-Setup.exe"><svg><use href="#win"/></svg>下载安装版</a>
+<a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao.exe"><svg><use href="#down"/></svg>免安装版</a>
 </div>
 <div class="platform">Windows 10 / 11 x64 <b>·</b> .NET Framework 4.8+ <b>·</b> <a href="#downloads">校验文件</a></div>
 </div>
@@ -61,36 +61,39 @@
 <div class="wrap disclosure">适用于 Minecraft Java 版，需自备游戏和可多人游玩的账号。独立工具，非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，与二者无关联。</div>
 <section class="wrap section" id="tour">
 <div class="section-head"><h2>跟着界面学会连接</h2><a href="manual.html">完整使用说明 <svg><use href="#up"/></svg></a></div>
-<div class="modes" role="group" aria-label="选择教程"><button data-mode="mc" aria-pressed="true">MC 联机</button><button data-mode="remote" aria-pressed="false">远程协助</button><button data-mode="phone" aria-pressed="false">手机触控</button><button data-mode="more" aria-pressed="false">更多工具</button></div>
+<div class="modes" role="group" aria-label="选择教程"><button data-mode="start" aria-pressed="true">快速开始</button><button data-mode="mc" aria-pressed="false">MC 联机</button><button data-mode="remote" aria-pressed="false">远程协助</button><button data-mode="phone" aria-pressed="false">手机触控</button><button data-mode="more" aria-pressed="false">更多工具</button></div>
 <div class="tour-grid">
 <div class="steps" id="steps"><p>使用这个<a href="manual.html">图文指南</a>了解每个连接步骤。</p></div>
-<div class="demo"><button type="button" id="enlarge" aria-label="放大当前示例截图"><img id="shot" src="assets/mc.png" width="1536" height="1020" alt="云桥创建 MC 邀请界面"><span><svg><use href="#expand"/></svg></span></button>
-<div class="caption"><span id="caption" aria-live="polite">房主 · 创建邀请</span><span>模拟数据，点击图片可放大</span></div></div>
+<div class="demo"><button type="button" id="enlarge" aria-label="放大当前示例截图"><img id="shot" src="assets/center.png" width="1536" height="1020" alt="云桥连接中心，模拟界面"><span><svg><use href="#expand"/></svg></span></button>
+<div class="caption"><span id="caption" aria-live="polite">选择入口或粘贴邀请</span><span>模拟数据，点击图片可放大</span></div></div>
 </div>
 <dialog aria-label="界面大图"><button aria-label="关闭大图" class="round" id="close"><svg><use href="#cross"/></svg></button><img alt="放大的云桥界面" id="zoom"></dialog>
 </section>
 <section class="band" id="downloads"><div class="wrap section">
-<div class="section-head"><h2>下载云桥协助</h2><a href="https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.6.0">v0.6.0 发布说明 <svg><use href="#up"/></svg></a></div>
+<div class="section-head"><h2>下载云桥协助</h2><a href="https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v1.0.0">v1.0.0 发布说明 <svg><use href="#up"/></svg></a></div>
 <p>Windows 电脑请选择同一版本。首次使用可选安装版，偶尔使用可选免安装版。手机用系统浏览器，无需下载 EXE。</p>
 <div class="files">
-<article><h3>安装版</h3><small>YunQiao-Setup.exe · 14.36 MiB</small><p>添加开始菜单入口，仅为当前用户安装。若装过旧版，请先退出并卸载旧版。</p><a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Setup.exe"><svg><use href="#down"/></svg>下载安装版</a></article>
-<article><h3>免安装版</h3><small>YunQiao.exe · 14.27 MiB</small><p>只下载一个 EXE 文件。退出旧版后双击打开，程序内置使用说明。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao.exe"><svg><use href="#down"/></svg>下载免安装版</a></article>
-<article><h3>便携压缩包</h3><small>YunQiao-Portable-0.6.0.zip · 5.94 MiB</small><p>内含免安装版和离线说明。先解压到新文件夹，再打开 YunQiao.exe。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/YunQiao-Portable-0.6.0.zip"><svg><use href="#down"/></svg>下载 ZIP</a></article>
+<article><h3>安装版</h3><small>YunQiao-Setup.exe · 14.42 MiB</small><p>添加开始菜单入口，仅为当前用户安装。先退出旧版，完整的原版安装可确认升级。</p><a class="primary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao-Setup.exe"><svg><use href="#down"/></svg>下载安装版</a></article>
+<article><h3>免安装版</h3><small>YunQiao.exe · 14.32 MiB</small><p>只下载一个 EXE 文件。退出旧版后双击打开，程序内置使用说明。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao.exe"><svg><use href="#down"/></svg>下载免安装版</a></article>
+<article><h3>便携压缩包</h3><small>YunQiao-Portable-1.0.0.zip · 5.96 MiB</small><p>内含免安装版和离线说明。先解压到新文件夹，再打开 YunQiao.exe。</p><a class="secondary" href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao-Portable-1.0.0.zip"><svg><use href="#down"/></svg>下载 ZIP</a></article>
 </div>
-<div class="trust"><strong>下载前请留意</strong>　这是未签名的免费测试版。请核对仓库与文件来源，保留系统安全防护。<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/SHA256.txt">下载 SHA-256 校验清单</a></div>
+<div class="trust"><strong>下载前请留意</strong>　这是未签名的免费版。请核对仓库与文件来源，保留系统安全防护。<a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/SHA256.txt">下载 SHA-256 校验清单</a></div>
 <details><summary>怎么检查下载文件是否完整？</summary><p>打开下载目录，在地址栏输入 powershell 并回车。运行下方命令，免安装版或 ZIP 请替换文件名。对照校验清单中同名文件的 64 位十六进制值，若不一致请勿运行。校验用于检查文件一致性，不能替代数字签名。</p><pre><code>Get-FileHash -Algorithm SHA256 .\YunQiao-Setup.exe</code></pre></details>
 </div></section>
 <section class="wrap section" id="faq">
 <div class="section-head"><h2>常见问题</h2><a href="https://github.com/yaohanbo1-hue/YunQiao/issues/new/choose">提交反馈 <svg><use href="#up"/></svg></a></div>
-<details open><summary>手机怎样扫码连接？连不上怎么办？</summary><p>双方联网，电脑安装了 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 运行时</a>后，点「手机触控 → 生成直连邀请」。手机用系统相机扫码或打开机主私发的完整链接，点「申请连接」。双方通话核对六位数字，一致后由机主选择权限。每次都需有人在电脑前确认。</p><p>GitHub Pages 托管手机页面，PeerJS Cloud 协助配对，画面走 WebRTC 直连。未配置 TURN 或其他公网中继。直连失败时，可让两台设备通过 Tailscale 互通，再点「生成兼容邀请」重新扫码。兼容模式支持 4K JPEG，每秒最多请求约 30 帧。<a href="manual.html#mobile">手机操作说明</a></p></details>
-<details><summary>手机显示 H.264 就一定能达到 60 帧吗？</summary><p>手机上的「H.264」表示视频格式，硬件解码由设备和浏览器决定。选择「4K」后，电脑支持 H.264 硬件编码且浏览器支持相应 WebCodecs 解码，直连动态画面目标最高 4K 60 帧。不兼容时回退 JPEG。请看实际尺寸和 FPS，卡顿时试「均衡」或「流畅」。</p><p>同一台电脑上，WebView2 主机与 Edge 的 844 × 390 模拟手机视口直连，4K 合成画面约 59 FPS。此数据不代表真实桌面、真机或跨网体验。<a href="manual.html#mobile-quality">手机画质说明</a></p></details>
-<details><summary>电脑怎样开启 4K 低延迟协助？能一直保持 60 帧吗？</summary><p>两台 Windows x64 电脑都更新到 v0.6.0，机主同意后，查看方点「4K」。局域网直连和异地直连会自动尝试硬件加速。看到「H.264 硬解」说明已启用硬件解码，旁边显示实际接收分辨率和 FPS。</p><p>动态画面的目标上限为 3840 × 2160、每秒 60 帧。静止时会减少重复传输。实际帧率和延迟取决于屏幕刷新率、显卡、驱动和网络。机主需支持 H.264 硬件编码，查看方需支持硬件解码。使用公共中继、旧版、旋转或尺寸超限的主屏、硬件不兼容时使用 JPEG。卡顿时请改用「清晰」「均衡」或「流畅」。<a href="manual.html#quality">查看画质说明</a></p></details>
+<details open><summary>好友发来一长串字符，要粘贴到哪里？</summary><p>在「连接中心」里粘贴完整邀请，看看识别出来的是 MC 联机还是远程协助，确认来源后点「下一步」。6 位数字只用来通话核对。机主必须在场授权，联机不需要授权远程控制。</p></details>
+<details><summary>可以在开世界前核对模组吗？</summary><p>两人先在「MC 连接」选好自己的实例。点「模组工具」导出 .yqmods 清单，私发给好友后由对方导入对比。清单包含版本和文件指纹，不会传输模组或存档。<a href="manual.html#exchange">查看核对步骤</a></p></details>
+<details><summary>手机怎样扫码连接？连不上怎么办？</summary><p>双方联网，电脑安装了 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 运行时</a>后，点「手机触控 → 生成直连邀请」。手机用系统相机扫码或打开机主私发的完整链接，点「申请连接」。双方通话核对六位数字，一致后由机主选择权限。每次都需有人在电脑前确认。</p><p>GitHub Pages 托管手机页面，PeerJS Cloud 协助配对，画面走 WebRTC 直连。未配置 TURN 或其他公网中继。直连失败时，可让两台设备通过 Tailscale 互通，再点「生成兼容邀请」重新扫码。兼容模式支持 4K JPEG，每秒最多请求约 30 帧。<a href="manual.html#mobile">手机操作说明</a></p></details>
+<details><summary>手机显示 H.264 就一定能达到 60 帧吗？</summary><p>手机上的「H.264」表示视频格式，硬件解码由设备和浏览器决定。选择「4K」后，电脑支持 H.264 硬件编码且浏览器支持相应 WebCodecs 解码，直连动态画面目标最高 4K 60 帧。不兼容时回退 JPEG。请看实际尺寸和 FPS，卡顿时试「均衡」或「流畅」。</p><p>同一台电脑上，WebView2 主机与 Edge 的 844 × 390 模拟手机视口直连，两轮 4K 合成画面各测 600 帧，平均绘制帧率分别为 59.59 和 59.32 FPS。此数据不代表真实桌面、真机或跨网体验。<a href="manual.html#mobile-quality">手机画质说明</a></p></details>
+<details><summary>电脑怎样开启 4K 低延迟协助？能一直保持 60 帧吗？</summary><p>两台 Windows x64 电脑都更新到 v1.0.0，机主同意后，查看方点「4K」。局域网直连和异地直连会自动尝试硬件加速。看到「H.264 硬解」说明已启用硬件解码，旁边显示实际接收分辨率和 FPS。点「统计」还能看到当前线路、视频码率和共享时长。</p><p>动态画面的目标上限为 3840 × 2160、每秒 60 帧。静止时会减少重复传输。实际帧率和延迟取决于屏幕刷新率、显卡、驱动和网络。机主需支持 H.264 硬件编码，查看方需支持硬件解码。使用公共中继、旧版、旋转或尺寸超限的主屏、硬件不兼容时使用 JPEG。卡顿时请改用「清晰」「均衡」或「流畅」。<a href="manual.html#quality">查看画质说明</a></p></details>
 <details><summary>选了 4K，为什么还是 1080p？怎么看清小字？</summary><p>请检查机主主屏幕当前的分辨率。1080p 主屏不会放大到 4K。手机双指缩放和平移，或点「放大」。电脑点「原大」按 1:1 像素查看，按住中键拖动或用滚动条平移，点「适应」回到全图。显示比例不会改变接收分辨率。<a href="assets/text-compare.png">小字对比图</a></p></details>
 <details><summary>异地联机和远程协助需要 Tailscale 吗？</summary><p>两台 Windows 电脑之间的 MC 异地联机和远程协助只需云桥，无需注册云桥账号、手动映射端口或另装组网软件。手机直连也无需 Tailscale。只有手机兼容模式需要 Tailscale。游戏串流需要 Sunshine 和 Moonlight。</p></details>
+<details><summary>遇到「异地邀请校验失败」怎么办？</summary><p>请先结束本次尝试，确认双方网络正常。让对方生成一份新邀请，私发完整内容，5 分钟内再试。仍失败时，可换用另一条可信网络。请勿把邀请或核对数字贴到评论区。</p></details>
 <details><summary>「多人游戏」里看不到好友的世界怎么办？</summary><p>先确认房主仍在世界中、已对局域网开放，双方选对实例并通过了核对。加入方打开多人游戏并刷新，仍未出现时选「直接连接」，填自己云桥页面显示的本机地址和端口。不要把这个地址发给别人。<a href="manual.html#mc">查看联机排查</a></p></details>
 <details><summary>模组清单不一致，还能玩吗？</summary><p>先核对游戏版本和加载器，再查看缺少或版本不同的模组。仅客户端模组可能允许差异，内容模组不匹配可能导致进服失败。先备份存档，和好友统一整合包后重新邀请。云桥不替你传输或安装模组，也无法保证配置兼容。</p></details>
 <details><summary>对方拿到 MC 邀请就能操作我的电脑吗？</summary><p>不能。MC 联机与远程协助相互独立。协助需要另发邀请、通话核对六位数字并由机主主动授权。仅观看也会分享整个主屏幕。关闭私密窗口，拒绝陌生人请求。收回控制后仍在共享，点「停止共享」才会结束。</p></details>
-<details><summary>免费版有没有时间限制？连不上怎么办？</summary><p>云桥 v0.6.0 免费，授权后的电脑和手机协助没有固定时限，双方均可断开。邀请只在 5 分钟内有效，远程授权需在 60 秒内确认。锁屏、休眠或连接超时可能中断协助。MC 联机和电脑异地协助先通过 iroh 公共中继配对并尝试直连，中继限速且不保证在线。连不上可稍后重试。<a href="https://docs.iroh.computer/iroh-services/relays/public">中继使用说明</a></p></details>
+<details><summary>免费版有没有时间限制？连不上怎么办？</summary><p>云桥 v1.0.0 免费，授权后的电脑和手机协助没有固定时限，双方均可断开。邀请只在 5 分钟内有效，远程授权需在 60 秒内确认。锁屏、休眠或连接超时可能中断协助。MC 联机和电脑异地协助先通过 iroh 公共中继配对并尝试直连，中继限速且不保证在线。连不上可稍后重试。<a href="https://docs.iroh.computer/iroh-services/relays/public">中继使用说明</a></p></details>
 <details><summary>有哪些隐私和测试限制？</summary><p>好友和公共中继可能看到网络地址。手机直连时，配对及 STUN 服务可能看到 IP，配对服务可见协商信息。一次性密钥保存在链接片段中，不发给配对服务。联机会核对版本、模组标识和指纹，无需发送本机路径或模组文件。请勿公开邀请码、核对码或未打码截图。本版尚未完成两台真实电脑跨网进入游戏、4K 帧率与延迟及长期远控验收，建议先用测试世界试连。<a href="https://github.com/yaohanbo1-hue/YunQiao/blob/main/PRIVACY.md">查看数据说明</a></p></details>
 </section>
 </main>

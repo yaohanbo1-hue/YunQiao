@@ -24,7 +24,7 @@
 
 ## 下载与支持范围
 
-当前公开测试版为 **v0.6.0**，Windows 电脑请使用这一版。手机直连需电脑有 WebView2 运行时，手机使用系统浏览器。程序尚未进行数字签名，也未做独立安全审计。请从[本仓库的发布页](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v0.6.0)下载，并在运行前检查来源。
+本说明适用于 **v1.0.0**，Windows 电脑请使用这一版。手机直连需电脑有 WebView2 运行时，手机使用系统浏览器。程序尚未进行数字签名，也未做独立安全审计。请从[本仓库的发布页](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v1.0.0)下载，并在运行前检查来源。
 
 在下载目录打开 PowerShell，按实际文件名运行以下命令。
 
@@ -32,6 +32,6 @@
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\YunQiao-Setup.exe'
 ```
 
-将输出与发布页的 [SHA256.txt](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v0.6.0/SHA256.txt) 同名条目比对。哈希用于检查内容一致性，无法替代数字签名。校验不符或系统报告风险时不要运行，请保留系统防护并联系发布者。
+将输出与发布页的 [SHA256.txt](https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/SHA256.txt) 同名条目比对。哈希用于检查内容一致性，无法替代数字签名。校验不符或系统报告风险时不要运行，请保留系统防护并联系发布者。
 
 [隐私说明](./PRIVACY.md) · [完整教程](./GUIDE.md) · [返回仓库](./README.md)

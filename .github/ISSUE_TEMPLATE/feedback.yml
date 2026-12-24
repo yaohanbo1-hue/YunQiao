@@ -11,6 +11,8 @@ body:
       label: 功能
       options:
         - 下载或安装
+        - 连接中心或本机检查
+        - 离线模组工具
         - MC 联机或实例选择
         - 电脑远程协助
         - 手机触控（直连或 Tailscale 兼容）
@@ -23,7 +25,7 @@ body:
     id: version
     attributes:
       label: 云桥版本与系统版本
-      placeholder: 例如 v0.6.0、Windows 11 x64
+      placeholder: 例如 v1.0.0、Windows 11 x64
   - type: textarea
     id: steps
     attributes:
