@@ -10,7 +10,7 @@ Windows 10 / 11 x64　·　v1.0.0 免费版　·　MC-林一格 出品
 <a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao-Setup.exe"><img alt="下载安装版" src="./assets/setup.svg" width="182"></a>
 <a href="https://github.com/yaohanbo1-hue/YunQiao/releases/download/v1.0.0/YunQiao.exe"><img alt="下载免安装版" src="./assets/portable.svg" width="182"></a>
 
-[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)　·　[双端图文教程](./GUIDE.md)　·　[版本说明](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v1.0.0)　·　[常见问题](https://yaohanbo1-hue.github.io/YunQiao/#faq)
+[下载官网 · yingji-ai.top](https://yingji-ai.top/)　·　[双端图文教程](./GUIDE.md)　·　[版本说明](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v1.0.0)　·　[常见问题](https://yingji-ai.top/#faq)
 
 <img src="./assets/islands.png" width="540" alt="云桥插画，山间吊桥连接树岛与小屋">
 </div>
@@ -51,7 +51,7 @@ Windows 10 / 11 x64　·　v1.0.0 免费版　·　MC-林一格 出品
 
 手机可点「4K」并查看实际尺寸、格式和 FPS。直连时，电脑支持 H.264 硬件编码且浏览器支持相应 WebCodecs 解码，动态画面目标最高 4K 60 帧。手机的「H.264」表示视频格式，是否硬解取决于设备和浏览器。不兼容时回退 JPEG。
 
-[手机图文教程](./GUIDE.md#手机触控) · [直连失败时使用兼容模式](https://yaohanbo1-hue.github.io/YunQiao/manual.html#mobile)
+[手机图文教程](./GUIDE.md#手机触控) · [直连失败时使用兼容模式](https://yingji-ai.top/manual.html#mobile)
 
 ## 电脑怎样开启 4K 低延迟协助？
 
@@ -106,9 +106,9 @@ Windows 10 / 11 x64　·　v1.0.0 免费版　·　MC-林一格 出品
 
 | 功能 | 使用条件 |
 | --- | --- |
-| [手机触控](https://yaohanbo1-hue.github.io/YunQiao/manual.html#mobile) | 优先扫码直连。若直连失败，可通过 Tailscale 生成兼容邀请，支持 4K JPEG，每秒最多请求约 30 帧 |
-| [我的电脑](https://yaohanbo1-hue.github.io/YunQiao/manual.html#personal) | 使用 Windows 远程桌面登录已获授权的设备，目标设备须支持主机模式 |
-| [游戏串流](https://yaohanbo1-hue.github.io/YunQiao/manual.html#games) | 另装 Sunshine 与 Moonlight，按各自流程配对 |
+| [手机触控](https://yingji-ai.top/manual.html#mobile) | 优先扫码直连。若直连失败，可通过 Tailscale 生成兼容邀请，支持 4K JPEG，每秒最多请求约 30 帧 |
+| [我的电脑](https://yingji-ai.top/manual.html#personal) | 使用 Windows 远程桌面登录已获授权的设备，目标设备须支持主机模式 |
+| [游戏串流](https://yingji-ai.top/manual.html#games) | 另装 Sunshine 与 Moonlight，按各自流程配对 |
 | 外观 | 侧栏底部切换浅色与深色，本机会记住选择 |
 
 ## 上手前请留意

@@ -1,6 +1,6 @@
 # 云桥协助的数据与隐私说明
 
-适用于 Windows 客户端 v1.0.0、手机直连页面和本仓库的[下载网站](https://yaohanbo1-hue.github.io/YunQiao/)。发布者 MC-林一格，联系邮箱 [hamburgerJimmy@outlook.com](mailto:hamburgerJimmy@outlook.com)。
+适用于 Windows 客户端 v1.0.0、手机直连页面和本仓库的[下载网站](https://yingji-ai.top/)。发布者 MC-林一格，联系邮箱 [hamburgerJimmy@outlook.com](mailto:hamburgerJimmy@outlook.com)。
 
 ## 下载和浏览网站
 

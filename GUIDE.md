@@ -1,6 +1,6 @@
 # 云桥协助 v1.0.0 使用教程
 
-**Windows 10 / 11 x64 · 免费版**　[项目主页](https://yaohanbo1-hue.github.io/YunQiao/) · [下载 v1.0.0](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v1.0.0) · [项目仓库](https://github.com/yaohanbo1-hue/YunQiao)
+**Windows 10 / 11 x64 · 免费版**　[项目主页](https://yingji-ai.top/) · [下载 v1.0.0](https://github.com/yaohanbo1-hue/YunQiao/releases/tag/v1.0.0) · [项目仓库](https://github.com/yaohanbo1-hue/YunQiao)
 
 想让外地的朋友进你的单人存档？两台电脑都打开云桥，房主在 Java 版里对局域网开放世界，再把云桥生成的邀请私发给好友。两人核对模组并确认后，好友就可以在游戏的「多人游戏」列表里找这个世界。**房主需要一直开着游戏，不用另租服务器。**
 
@@ -228,7 +228,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\YunQiao-Setup.exe'
 想在外面用手机帮亲友调设置，先让对方留在电脑前。**直连不用 Tailscale，手机无需下载 EXE。** 双方需要联网，电脑需已安装 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。云桥免费，授权后不限时。
 
 1. **电脑生成邀请。** 关掉私密窗口和通知，打开「手机触控」，点「生成直连邀请」。若已设置遮住二维码，先避开镜头再点「显示二维码」。用手机系统相机扫码，或点「复制手机链接」私发给可信的协助者。邀请 5 分钟内有效，只能使用一次。
-2. **手机申请。** 在更新过的系统浏览器中打开原始完整链接，确认直连页面地址以 `https://yaohanbo1-hue.github.io/YunQiao/phone/` 开头，点「申请连接」。链接须带 `#` 及后面的内容，打开后地址栏会自动移除这一段。不要刷新，不要再从地址栏复制。
+2. **手机申请。** 用手机系统浏览器打开完整邀请，保留 `#` 和后面的内容。v1.0.0 生成的直连链接以 `https://yaohanbo1-hue.github.io/YunQiao/phone/` 开头。跳转后核对地址为 `https://yingji-ai.top/phone/`，再点「申请连接」。若出现证书警告、HTTP 或其他域名，请关闭页面。网页会自动隐藏邀请片段，不要刷新或复制打开后的地址。
 3. **双方通话核对六位数字。** 不一致立即取消。一致后，机主在 60 秒内选择「仅观看」或「允许控制」。两种方式都会共享整个主屏幕。权限由机主决定，建议先选「仅观看」。
 4. **主动断开。** 点手机上的「断开」或电脑上的「停止共享」。只点「收回控制」仍在共享画面。浏览器失焦、切到后台或画面传输超时也会断开。再次连接必须重新邀请和授权。
 
@@ -317,4 +317,4 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\YunQiao-Setup.exe'
 
 云桥协助是独立工具，非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，与二者无关联。
 
-[返回导航](#按需要跳转) · [项目主页](https://yaohanbo1-hue.github.io/YunQiao/) · [返回项目仓库](https://github.com/yaohanbo1-hue/YunQiao)
+[返回导航](#按需要跳转) · [项目主页](https://yingji-ai.top/) · [返回项目仓库](https://github.com/yaohanbo1-hue/YunQiao)
