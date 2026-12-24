@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FYt8OZyr26SY6fAqas0LJO2N9AIoitccuZnPX1yC02I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w+I53C/oe7QZ13Wam25PEoOgPIzHeBqf3pACBNzefns='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -881,8 +881,10 @@ function moveContact(e) {
       // Ignore a pinch and the transient lead of one pointer in a move event.
       if(ay*by>0) {
         const travel=Math.sign(ay)*Math.min(Math.abs(ay),Math.abs(by));
-        scrollByMotion(pinch,travel-pinch.travel);
+        // Sending a tick can synchronously end the gesture (e.g. a disconnect).
+        const delta=travel-pinch.travel;
         pinch.travel=travel;
+        scrollByMotion(pinch,delta);
       }
     }else {
       const now=pair();
